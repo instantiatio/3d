@@ -1,7 +1,7 @@
 @font-face{font-family:Manrope;src:url(manrope-latin-wght-normal.woff2);font-weight:200 800;font-display:swap}
 @font-face{font-family:Manrope;src:url(manrope-cyrillic-wght-normal.woff2);font-weight:200 800;font-display:swap;unicode-range:U+0400-052F}
 *{box-sizing:border-box}
-:root{color-scheme:dark;--line:#ffffff23;--paper:#f5f5f3;--mute:#a3a6ad;--fire:#ff542d;--pad:clamp(22px,5.4vw,96px);font:550 16px/1.4 Manrope,system-ui,sans-serif;background:#101113;color:var(--paper)}
+:root{color-scheme:dark;--line:#ffffff23;--paper:#f5f5f3;--mute:#a3a6ad;--ice:#ade2ff;--pad:clamp(22px,5.4vw,96px);font:550 16px/1.4 Manrope,system-ui,sans-serif;background:#101113;color:var(--paper)}
 body{max-width:1650px;margin:auto;padding:0 var(--pad);display:flex;flex-direction:column;min-height:100svh}
 button,a{color:inherit;text-decoration:none;cursor:pointer;font:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 button{border:none;background:none;padding:0}
@@ -9,16 +9,16 @@ svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-wi
 .symbols{width:0;height:0;position:absolute}
 header,footer,.brand,.locale,.heading,.views,.mode,article a,.specs,.note,footer a{display:flex;align-items:center}
 header{min-height:clamp(76px,10vh,100px);border-bottom:1px solid var(--line)}
-.brand{gap:11px;font-weight:780;font-size:25px;letter-spacing:-.043em;margin-right:auto}
+.brand{gap:6px;margin-left:-7px;font-weight:780;font-size:25px;letter-spacing:-.043em;margin-right:auto}
 #about,.locale{font-size:14px;font-weight:620}
 #about{padding:10px 0;color:#e2e3e5}
 .locale{padding-left:28px;margin-left:28px;border-left:1px solid #ffffff30;gap:8px;line-height:22px;font-size:13px}
 .locale span{color:#65666a}.locale [aria-pressed=false]{color:var(--mute)}
-.locale button:hover,#about:hover,footer a:hover{color:var(--fire)}
+.locale button:hover,#about:hover,footer a:hover{color:var(--ice)}
 .heading{justify-content:space-between;align-items:flex-end;margin:clamp(32px,5.7vh,78px) 0 clamp(26px,4.5vh,58px)}
 h1,h2{margin:0;font-weight:650;letter-spacing:-.065em;line-height:1.1}
 h1{font-size:clamp(68px,7.6vw,124px);margin-left:-.048em;line-height:1.04;letter-spacing:-.056em}
-h1 span{color:var(--fire)}
+h1 span{color:var(--ice)}
 .views{gap:4px;background:#1c1d20;padding:4px;border-radius:12px;border:1px solid #ffffff0f}
 .views button,.open,#close,.step{display:grid;place-items:center}
 .views button{width:39px;height:35px;border-radius:8px;color:#9b9da2}
@@ -35,7 +35,7 @@ article:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer
 article a{padding:clamp(20px,2.1vw,38px) 5%;justify-content:space-between;gap:10px}
 article a:before{content:"";position:absolute;inset:0;z-index:2;touch-action:pan-y}
 article a:focus-visible{outline:none}
-article:has(a:focus-visible){outline:2px solid var(--fire);outline-offset:4px}
+article:has(a:focus-visible){outline:2px solid var(--ice);outline-offset:4px}
 h2{font-size:clamp(30px,2.95vw,49px);letter-spacing:-.043em}
 .specs{margin-top:9px;gap:12px;color:var(--mute);font-size:clamp(14px,1.25vw,19px);font-weight:510;letter-spacing:.008em}
 .specs i{width:3px;height:3px;border-radius:50%;background:#777b81}
@@ -43,7 +43,7 @@ h2{font-size:clamp(30px,2.95vw,49px);letter-spacing:-.043em}
 .open svg{width:43%;height:43%}
 @media(hover:hover){
  article:has(a:hover) .photo{scale:1.035}
- article:has(a:hover) .open{background:var(--fire);border-color:var(--fire)}
+ article:has(a:hover) .open{background:var(--ice);border-color:var(--ice);color:#092f65}
  .step{opacity:0;transition:.2s}
  article:hover .step,article:focus-within .step{opacity:1}
 }
@@ -78,7 +78,7 @@ dialog h2{font-size:32px;margin:20px 0}dialog p{line-height:1.6;font-size:15px;c
 }
 @media(max-width:735px){
  :root{--pad:5vw}
- header{min-height:69px}.brand{font-size:20px;gap:7px}.brand img{width:28px;height:28px}
+ header{min-height:69px}.brand{font-size:20px;gap:7px}.brand img{width:32px;height:32px}
  #about,.locale{font-size:12px}.locale{padding-left:12px;margin-left:12px;gap:6px}
  .heading{margin:26px 0 22px}h1{font-size:clamp(54px,13vw,74px)}
  .views button{width:32px;height:29px}.views svg{width:16px;height:16px}
