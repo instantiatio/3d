@@ -7,7 +7,7 @@ Instantiatio Garage is a public collection of interactive 3D cars and stories ab
 | Car | Try it |
 | --- | --- |
 | [BMW 850i E31](https://instantiatio.github.io/3d/garage/bmw-e31/) | Raise the headlights, switch wheels and compare the same paint in the studio and at sunrise. |
-| [Caterham Super Seven 2000](https://instantiatio.github.io/3d/garage/caterham-seven/) | Move the slider to **Wheels**, inspect the chassis and put the car back together. The animation illustrates the layout. It does not describe a workshop procedure. |
+| [Caterham Super Seven 2000](https://instantiatio.github.io/3d/garage/caterham-seven/) | Open **Views → Steering** and turn the wheel to see the rack move. Select **Wheels** to explore the disassembly. The animation illustrates the layout. It does not describe a workshop procedure. |
 
 The models run in a browser with WebGL 2. English is the default. Select **RU** to use Russian. When browser storage is available, your preference follows you between the collection and both viewers.
 
