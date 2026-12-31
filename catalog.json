@@ -2,6 +2,13 @@
   "version": 2,
   "entries": [
     {
+      "slug": "caterham-seven",
+      "kind": "exploded",
+      "title": "Caterham",
+      "specs": ["Super Seven 2000", "S3"],
+      "gallery": ["seven-hero", "seven-rear", "seven-profile"]
+    },
+    {
       "slug": "bmw-e31",
       "kind": "configurator",
       "title": "BMW 850i",
@@ -9,11 +16,11 @@
       "gallery": ["bmw-1", "bmw-2", "bmw-11"]
     },
     {
-      "slug": "caterham-seven",
-      "kind": "exploded",
-      "title": "Caterham",
-      "specs": ["Super Seven 2000", "S3"],
-      "gallery": ["seven-hero", "seven-rear", "seven-profile"]
+      "slug": "w124",
+      "kind": "comparison",
+      "title": "Mercedes-Benz",
+      "specs": ["230 E", "W124"],
+      "gallery": ["w124-malachit-front", "w124-side", "w124-tail"]
     }
   ]
 }

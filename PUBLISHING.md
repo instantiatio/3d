@@ -36,12 +36,12 @@ Keep heavy geometry and viewer resources on individual pages. The home page only
 
 ## 3. Add the catalogue entry
 
-Copy the appropriate template object into the `entries` array of [catalog.json](catalog.json). Array order determines display order.
+Copy the appropriate template object into the `entries` array of [catalog.json](catalog.json). Array order determines display order. List the newest car projects first. Keep the order of builds inside each viewer independent of the catalogue.
 
 | Field | Meaning |
 | --- | --- |
 | `slug` | The final folder name without slashes. The generator derives the route from the entry kind. |
-| `kind` | Use `configurator`, `exploded` or `viewer` for a car. Use `story` for an article. |
+| `kind` | Use `comparison` for multiple builds sharing a camera, `configurator`, `exploded` or `viewer` for a car. Use `story` for an article. |
 | `title` | English title or shared model name. |
 | `title_ru` | Russian translation when the title differs. Omit for shared names. |
 | `specs` | Two short details that work in both languages. |

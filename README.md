@@ -6,10 +6,13 @@ Instantiatio Garage is a public collection of interactive 3D cars and stories ab
 
 | Car | Try it |
 | --- | --- |
-| [BMW 850i E31](https://instantiatio.github.io/3d/garage/bmw-e31/) | Raise the headlights, switch wheels and compare the same paint in the studio and at sunrise. |
 | [Caterham Super Seven 2000](https://instantiatio.github.io/3d/garage/caterham-seven/) | Open **Views → Steering** and turn the wheel to see the rack move. Select **Wheels** to explore the disassembly. The animation illustrates the layout. It does not describe a workshop procedure. |
+| [BMW 850i E31](https://instantiatio.github.io/3d/garage/bmw-e31/) | Raise the headlights, switch wheels and compare the same paint in the studio and at sunrise. |
+| [Mercedes-Benz 230 E](https://instantiatio.github.io/3d/garage/w124/) | Compare six W124 builds. Orbit, zoom or pan, then press 1–6 to change models without moving the camera. |
 
-The models run in a browser with WebGL 2. English is the default. Select **RU** to use Russian. When browser storage is available, your preference follows you between the collection and both viewers.
+Work on the W124 Body 10a gave rise to DPF Auto (3DM.Auto). We went on to use it for the BMW 850i E31 featured in FIRST LIGHT and the Caterham Super Seven.
+
+The models run in a browser with WebGL 2. English is the default. Select **RU** to use Russian. When browser storage is available, your preference follows you between the collection and all three viewers.
 
 You may download and share the Instantiatio web models. The original Blender scenes, modelling tools and working files stay in their source projects. Third-party assets, software, fonts and trademarks remain subject to their respective terms.
 

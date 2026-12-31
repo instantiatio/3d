@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 START = ' <section id="cars">\n'
 END = ' </section>'
 MODES = {
+    "comparison": ("Сравнение", "Compare versions", '<path d="M12 2v20M8 5H3v14h5M16 5h5v14h-5M6 12h2m8 0h2"/>'),
     "configurator": ("Конфигуратор", "Configurator", '<path d="M3 6h5m4 0h9M3 18h2m4 0h12M3 12h11m4 0h3"/><circle cx="10" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="12" r="2"/>'),
     "exploded": ("Разборка", "Exploded view", '<path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/>'),
     "viewer": ("3D-модель", "3D viewer", '<use href="#cube"/>'),

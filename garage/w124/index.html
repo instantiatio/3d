@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mercedes-Benz 230 E · W124 · Instantiatio Garage</title>
+<meta name="description" content="Compare six independently built 3D versions of the 1990 Mercedes-Benz 230 E. Keep your camera in place while switching between modelling approaches.">
+<link rel="icon" href="../../assets/favicon-instantiatio-white.svg">
+<link rel="canonical" href="https://instantiatio.github.io/3d/garage/w124/">
+<meta property="og:image" content="https://instantiatio.github.io/3d/assets/w124-malachit-front.jpg">
+<link rel="stylesheet" href="style.css?v=e1b019b7a5">
+<script defer src="app.js?v=482a3c80a2"></script>
+</head>
+<body>
+<header>
+<a href="../../" title="Garage" aria-label="Instantiatio Garage" data-icon="back"><img src="../../assets/favicon-instantiatio-white.svg" alt="" width="31" height="31">Instantiatio<span>Garage</span></a>
+<button id="lang" title="Русский">RU</button>
+<button id="help" data-icon="help" title="Controls" data-tip="Управление"></button>
+<button id="full" data-icon="full" title="Fullscreen" data-tip="На весь экран"></button>
+</header>
+<main>
+<canvas tabindex="0" aria-label="Mercedes-Benz 230 E · 3D"></canvas>
+<div class="title"><h1>Mercedes-Benz 230 E</h1><p><b>W124</b><i></i>1990<i></i>Malachitgrün 249</p></div>
+<div class="surface pill">
+<button id="paint" data-icon="paint" title="Paint" data-tip="Окраска" aria-pressed="true"><span data-ru="Окраска">Paint</span></button>
+<button id="clay" data-icon="clay" title="Clay" data-tip="Матовая модель" aria-pressed="false"><span data-ru="Матовая">Clay</span></button>
+<button id="mesh" data-icon="mesh" title="Wireframe" data-tip="Сетка" aria-pressed="false"><span data-ru="Сетка">Wireframe</span></button>
+</div>
+<div class="views">
+<div id="menu" hidden>
+<button data-view="0" data-ru="Три четверти">Three-quarter</button>
+<button data-view="1" data-ru="Спереди">Front</button>
+<button data-view="2" data-ru="Сбоку">Side</button>
+<button data-view="3" data-ru="Сзади">Rear</button>
+<button data-view="4" data-ru="Сверху">Top</button>
+</div>
+<button class="pill" id="views" data-icon="camera" aria-expanded="false" aria-controls="menu"><span data-ru="Ракурсы">Views</span><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+</div>
+<div class="zoom pill">
+<button id="minus" data-icon="minus" title="Zoom out" data-tip="Отдалить"></button>
+<button id="plus" data-icon="plus" title="Zoom in" data-tip="Приблизить"></button>
+<button id="reset" data-icon="reset" title="Reset camera" data-tip="Вернуть камеру"></button>
+</div>
+<div id="loading" role="status">Loading 01…</div>
+</main>
+<footer>
+<div class="description">
+<h2><button id="compare" aria-haspopup="dialog" aria-controls="methods"><span data-ru="Шесть подходов">Six approaches</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></button></h2>
+<div class="copy"><p id="story" aria-live="polite"></p></div>
+<div class="arrows">
+<button id="prev" data-icon="left" title="Previous version" data-tip="Предыдущая версия"></button>
+<button id="next" data-icon="right" title="Next version" data-tip="Следующая версия"></button>
+</div>
+</div>
+<nav aria-label="Versions" data-tip="Версии">
+<button aria-pressed="true"><b>01</b>Memory 01</button>
+<button aria-pressed="false"><b>02</b>Mopf 1</button>
+<button aria-pressed="false"><b>03</b>Studio 20</button>
+<button aria-pressed="false"><b>04</b>Atelier</button>
+<button aria-pressed="false"><b>05</b>Quad S4</button>
+<button aria-pressed="false"><b>06</b>Body 10a</button>
+</nav>
+</footer>
+<dialog id="controls">
+<form method="dialog"><button data-icon="close" title="Close" data-tip="Закрыть"></button></form>
+<h2 data-ru="Сравнение моделей">Compare the models</h2>
+<p data-ru="Перед вами шесть независимых сборок одной машины. Первую построили по памяти, остальные пять — по общим фотографиям и проекциям. Все кузова показаны в едином масштабе и освещении.">These are six separate builds of the same car. The first was built from memory. The other five shared a set of photographs and orthographic views. They share a scale, paint finish and lighting.</p>
+<p data-ru="Перетаскивайте для вращения. Колесо мыши или щипок меняет масштаб. Сдвигайте вид правой кнопкой, с Shift или двумя пальцами.">Drag to rotate. Scroll or pinch to zoom. Shift-drag, right-drag or use two fingers to pan.</p>
+<p data-ru="Клавиши 1–6 выбирают модель. Стрелки переключают версии, пробел возвращает к предыдущей выбранной модели, R сбрасывает камеру.">Use 1–6 to select a model or the arrow keys to step through them. Press Space to compare the last two selections. Press R to reset the camera.</p>
+<p data-ru="Сетка показывает треугольники веб-модели после оптимизации. Исходная сетка Blender отличается.">Wireframe shows the triangles of the optimised web model. The original Blender topology differs.</p>
+</dialog>
+<dialog id="methods" aria-labelledby="methods-title">
+<form method="dialog"><button data-icon="close" title="Close" data-tip="Закрыть"></button></form>
+<h2 id="methods-title" data-ru="Один W124, шесть подходов">One W124, six approaches</h2>
+<p data-ru="Мы шесть раз построили Mercedes-Benz 230 E 1990 года. Менялось задание для ИИ. У моделей 02–06 была общая основа из фотографий и проекций. Выберите подход, чтобы рассмотреть результат.">We built the 1990 Mercedes-Benz 230 E six times, changing what we asked the AI to do. Builds 02–06 shared the same reference photos and orthographic views. Select a build to inspect the result.</p>
+<button class="pick"><b>01</b><strong>Memory 01</strong><span data-ru="Насколько точно GPT 6.3 Astra вспомнит пропорции 230 E? Машину строили без фотографий, чертежей, заданных размеров и геометрии прежних моделей.">Could GPT 6.3 Astra capture the proportions of a 230 E from memory alone? It started with no photos, plans, measurements or geometry from earlier builds.</span></button>
+<button class="pick"><b>02</b><strong>Mopf 1</strong><span data-ru="Мы дали ИИ фотографии и проекции автомобиля. Он сам решил, с чего начать, как построить кузов и когда перейти к деталям.">We gave the AI photos and orthographic views of the car. It chose where to start, how to shape the body and when to add details.</span></button>
+<button class="pick"><b>03</b><strong>Studio 20</strong><span data-ru="Мы задали порядок. Сначала наметить основные линии и объём, проверить блики и проёмы. Затем проработать панели, оптику, колёса и салон. Приёмы для каждого этапа ИИ выбирал сам.">We set the sequence. Establish the main lines and volume, check highlights and openings, then build the panels, lights, wheels and interior. The AI chose the technique for each step.</span></button>
+<button class="pick"><b>04</b><strong>Atelier</strong><span data-ru="Мы поручили ИИ исследовать методы моделирования и применить их на практике. Он выбрал поперечные сечения для задания формы кузова и строил панели по отдельности.">We asked the AI to research modelling methods and use what it learned. It chose cross sections to define the body shape and built the panels separately.</span></button>
+<button class="pick"><b>05</b><strong>Quad S4</strong><span data-ru="В режиме S4 мы поручили ИИ построить машину с нуля по методу Quad 4×4 и восьми иллюстрациям. Согласовали направление рядов сетки и уточнили форму кузова до деталировки.">We delegated a fresh build in S4, supplying the Quad 4×4 method and eight illustrations. We reviewed the flow of the mesh and refined the body before detailing.</span></button>
+<button class="pick"><b>06</b><strong>Body 10a</strong><span data-ru="Впервые в серии W124 мы выделили пространственный каркас в отдельный этап и согласовали его целиком. Затем автор вместе с ИИ строил панели по 142 кривым Alpha 02 и шаг за шагом уточнял форму каждой поверхности.">For the first time in our W124 series, we reviewed and approved the 3D framework as a separate stage. The author and the AI then built panels over the 142 curves of Alpha 02, refining each surface together, step by step.</span></button>
+<p class="origin" data-ru="Из опыта работы над Body 10a вырос DPF Auto (3DM.Auto). Позже мы применили его при моделировании BMW 850i E31 и Caterham Super Seven.">Our work on Body 10a led us to develop DPF Auto (3DM.Auto). We later applied it to the BMW 850i E31 and the Caterham Super Seven.</p>
+</dialog>
+</body></html>
