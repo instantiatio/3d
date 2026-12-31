@@ -1,31 +1,69 @@
+// The embedded Seven viewer updates several labels in Russian during playback.
 (()=>{
- try{if(localStorage.getItem('instantiatio.garage.lang')!=='en')return}catch{return}
- document.documentElement.lang='en'
- const labels=new Map(Object.entries({
-  'Интерактивная модель Caterham. Вращайте мышью или касанием.':'Interactive Caterham model. Drag or swipe to rotate.',
-  'Автовращение':'Auto-rotate','Тёмная студия':'Dark studio','Светлая студия':'Light studio','Сменить свет':'Switch lighting',
-  'Управление':'Controls','Во весь экран':'Fullscreen','Выйти из полноэкранного режима':'Exit fullscreen','Загружаю модель…':'Loading model…',
-  'Шасси':'Chassis','Ракурс':'View','Три четверти':'Three-quarter','Спереди':'Front','Сбоку':'Side','Сзади':'Rear','Сверху':'Top','Только шасси':'Chassis only',
-  'Разборка':'Exploded view','Разборка автомобиля':'Disassembly progress','Запустить разборку':'Disassemble','Запустить сборку':'Reassemble','Пауза':'Pause',
-  'В сборе':'Built','Капот':'Bonnet','Крылья':'Wings','Колёса':'Wheels','Салон':'Interior','Двигатель':'Engine',
-  'Собрать и вернуть исходный вид':'Reassemble and reset view','Отдалить':'Zoom out','Приблизить':'Zoom in','Закрыть':'Close','Как управлять':'Controls',
-  'Не удалось открыть 3D. Проверьте поддержку WebGL 2 в браузере и перезагрузите страницу.':'Could not load 3D. Check WebGL 2 support and reload.',
-  'Визуальная разборка модели v06. Траектории условны.':'Illustrative disassembly of model v06. Parts follow simplified paths.'
- }))
- const help=['Drag with a mouse or one finger to orbit. Use the wheel or pinch to zoom. Right-drag or use two fingers to pan.',
- 'Move the slider in either direction, or select a stage. Press play to start or pause. Play from 100% to put the car back together.',
- 'Choose Chassis only in the View menu to isolate the frame and suspension. Choose another view to leave this mode. Press R to reset.']
- document.querySelectorAll('dialog p').forEach((el,i)=>el.textContent=help[i])
- function translate(e){
-  for(let k of ['title','aria-label']){
-   const val=e.getAttribute(k)
-   if(labels.has(val))e.setAttribute(k,labels.get(val))
+ const key='instantiatio.garage.lang',button=document.getElementById('locale')
+ const ru=new Map(Object.entries({
+  "Interactive Caterham model. Drag or swipe to rotate.": "Интерактивная модель Caterham. Вращайте мышью или касанием.",
+  "Auto-rotate": "Автовращение",
+  "Dark studio": "Тёмная студия",
+  "Light studio": "Светлая студия",
+  "Switch lighting": "Сменить свет",
+  "Controls": "Управление",
+  "Fullscreen": "Во весь экран",
+  "Exit fullscreen": "Выйти из полноэкранного режима",
+  "Loading model…": "Загружаю модель…",
+  "Chassis": "Шасси",
+  "View": "Ракурс",
+  "Three-quarter": "Три четверти",
+  "Front": "Спереди",
+  "Side": "Сбоку",
+  "Rear": "Сзади",
+  "Top": "Сверху",
+  "Chassis only": "Только шасси",
+  "Exploded view": "Разборка",
+  "Disassembly progress": "Разборка автомобиля",
+  "Disassemble": "Запустить разборку",
+  "Reassemble": "Запустить сборку",
+  "Pause": "Пауза",
+  "Built": "В сборе",
+  "Bonnet": "Капот",
+  "Wings": "Крылья",
+  "Wheels": "Колёса",
+  "Interior": "Салон",
+  "Engine": "Двигатель",
+  "Reassemble and reset view": "Собрать и вернуть исходный вид",
+  "Zoom out": "Отдалить",
+  "Zoom in": "Приблизить",
+  "Close": "Закрыть",
+  "Could not load 3D. Check WebGL 2 support and reload.": "Не удалось открыть 3D. Проверьте поддержку WebGL 2 в браузере и перезагрузите страницу.",
+  "Illustrative disassembly of model v06. Parts follow simplified paths.": "Визуальная разборка модели v06. Траектории условны.",
+  "How to use the viewer": "Как управлять",
+  "Drag with a mouse or one finger to orbit. Use the wheel or pinch to zoom. Right-drag or use two fingers to pan.": "Вращайте машину мышью или пальцем. Для приближения используйте колёсико или разведите два пальца. Чтобы сдвинуть вид, тяните правой кнопкой мыши или двумя пальцами.",
+  "Move the slider in either direction, or select a stage. Press play to start or pause. Play from 100% to put the car back together.": "Двигайте ползунок в обе стороны или выберите название этапа. Кнопка ▶ запускает показ и ставит его на паузу. В конце она запускает сборку.",
+  "Choose Chassis only in the View menu to isolate the frame and suspension. Choose another view to leave this mode. Press R to reset.": "В меню «Ракурс» можно оставить только раму и ходовую. Другой ракурс вернёт все детали. Клавиша R восстанавливает исходный вид."
+}))
+ const en=new Map(Array.from(ru,([a,b])=>[b,a]))
+ let selected
+ function translate(el){
+  const labels=selected==='ru'?ru:en
+  for(const attr of ['title','aria-label']){
+   const val=el.getAttribute(attr)
+   if(labels.has(val))el.setAttribute(attr,labels.get(val))
   }
-  for(let t of e.childNodes)if(t.nodeType===Node.TEXT_NODE&&labels.has(t.data.trim()))t.data=labels.get(t.data.trim())
+  for(const node of el.childNodes)if(node.nodeType===Node.TEXT_NODE&&labels.has(node.data.trim()))node.data=labels.get(node.data.trim())
  }
- const observer=new MutationObserver(ms=>ms.forEach(m=>translate(m.target)))
- document.querySelectorAll('button,button span,label,canvas,input,#notice,dialog small').forEach(e=>{
-  translate(e)
-  observer.observe(e,{childList:true,attributes:true,attributeFilter:['aria-label','title']})
- })
+ const controls=document.querySelectorAll('button:not(#locale),button span,label,canvas,input,#notice,dialog small,dialog p,dialog h2')
+ const observer=new MutationObserver(changes=>changes.forEach(change=>translate(change.target)))
+ for(const el of controls)observer.observe(el,{childList:true,attributes:true,attributeFilter:['aria-label','title']})
+ function apply(lang){
+  selected=lang
+  document.documentElement.lang=lang
+  button.lang=lang==='en'?'ru':'en'
+  button.textContent=button.lang.toUpperCase()
+  button.setAttribute('aria-label',lang==='en'?'Русский':'English')
+  controls.forEach(translate)
+ }
+ button.onclick=()=>{apply(button.lang);try{localStorage.setItem(key,selected)}catch{}}
+ function restore(){try{apply(localStorage.getItem(key)==='ru'?'ru':'en')}catch{apply('en')}}
+ restore()
+ addEventListener('pageshow',restore)
 })()

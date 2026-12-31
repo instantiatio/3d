@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -20,20 +20,20 @@ figcaption{margin-top:12px;color:var(--mute)}
 <body>
 <header>
  <a class="brand" href="../../"><img src="../../assets/instantiatio-white.svg" width="40" height="40" alt="">Garage</a>
- <div class="locale"><button lang="ru" aria-pressed="true">RU</button><span>/</span><button lang="en" aria-pressed="false">EN</button></div>
+ <div class="locale"><button lang="en" aria-pressed="true">EN</button><span>/</span><button lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main>
  <h1>Model name</h1>
- <p lang="ru">Опишите, что можно рассмотреть или изменить.</p>
- <p lang="en" hidden>Describe what the visitor can explore or change.</p>
+ <p lang="en">Describe what the visitor can explore or change.</p>
+ <p lang="ru" hidden>Опишите, что можно рассмотреть или изменить.</p>
  <!-- Replace this figure with your viewer or an illustrated story. Keep a fallback for WebGL. -->
  <figure>
   <img src="../../assets/model-code-front.jpg" alt="Model name">
-  <figcaption lang="ru">Назовите деталь, на которую стоит обратить внимание.</figcaption>
-  <figcaption lang="en" hidden>Point out a specific detail to look for.</figcaption>
+  <figcaption lang="ru" hidden>Назовите деталь, на которую стоит обратить внимание.</figcaption>
+  <figcaption lang="en">Point out a specific detail to look for.</figcaption>
  </figure>
- <a lang="ru" href="../../">← В коллекцию</a>
- <a lang="en" href="../../" hidden>← Back to Garage</a>
+ <a lang="en" href="../../">← Back to Garage</a>
+ <a lang="ru" hidden href="../../">← В коллекцию</a>
 </main>
 <script>
 const pref='instantiatio.garage.lang'
@@ -45,6 +45,8 @@ function language(lang){
 for(const b of document.querySelectorAll('.locale button')){
  b.onclick=()=>{language(b.lang);try{localStorage.setItem(pref,b.lang)}catch{}}
 }
-try{language(localStorage.getItem(pref)==='en'?'en':'ru')}catch{language('ru')}
+function restore(){try{language(localStorage.getItem(pref)==='ru'?'ru':'en')}catch{language('en')}}
+restore()
+addEventListener('pageshow',restore)
 </script>
 </body></html>

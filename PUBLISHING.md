@@ -1,10 +1,10 @@
-# Публикация из другого проекта
+# Publishing to Instantiatio Garage
 
-[Назначение коллекции](README.md) · [Для агента](AGENTS.md) · [Оформление](DESIGN.md) · [Каталог](catalog.json)
+[Overview](README.md) · [Agent instructions](AGENTS.md) · [Design](DESIGN.md) · [Catalogue](catalog.json)
 
-## 1. Получите актуальную версию
+## 1. Start from the current project
 
-Уточните по поручению, нужен локальный просмотр, предложение изменений или публикация. Сохраняйте исходный проект отдельно. Возьмите свежую копию [instantiatio/3d](https://github.com/instantiatio/3d), прочитайте действующие инструкции в ней и запишите текущий коммит для сравнения.
+Confirm whether the request calls for a preview, a proposed change or a live publication. Keep the source project separate. Read the instructions in the current [instantiatio/3d](https://github.com/instantiatio/3d) checkout and record the starting commit.
 
 ```sh
 git clone https://github.com/instantiatio/3d.git
@@ -14,34 +14,40 @@ git rev-parse HEAD
 python3 tools/catalog.py
 ```
 
-В существующей копии сначала посмотрите статус и `git fetch origin`. Если ветка отстаёт, обновите чистую ветку через `git pull --ff-only`. Не затирайте чужие или незавершённые изменения. При расхождении возьмите отдельную свежую копию и перенесите только свою работу.
+In an existing checkout, inspect the status and fetch the current remote branch with `git fetch origin`. Use `git pull --ff-only` on a clean branch that is behind. Preserve other work. If histories have diverged, prepare a fresh checkout and bring over only the intended changes.
 
-## 2. Подготовьте публикацию
+## 2. Prepare the public files
 
-| Что добавить | Где разместить | Пример |
+| Item | Destination | Starting point |
 | --- | --- | --- |
-| Интерактивный автомобиль | `garage/<slug>/index.html` и его ресурсы | [Запись модели](templates/model.json) |
-| Историю, разбор или эксперимент | `stories/<slug>/index.html` и его ресурсы | [Запись статьи](templates/story.json) |
-| Три изображения карточки | `assets/<имя>.jpg` | `bmw-1.jpg`, `bmw-2.jpg`, `bmw-11.jpg` |
+| Interactive car | `garage/<slug>/index.html` and its assets | [Model entry](templates/model.json) |
+| Article, experiment or making-of story | `stories/<slug>/index.html` and its assets | [Story entry](templates/story.json) |
+| Three card images | `assets/<name>.jpg` | `bmw-1.jpg`, `bmw-2.jpg`, `bmw-11.jpg` |
 
-- Выберите короткий уникальный адрес. Используйте строчные латинские буквы, цифры и дефис. Существующие пути сохраняйте. При обновлении меняйте имеющуюся запись на месте.
-- Подходит готовый автономный HTML, как у Caterham, либо страница с локальными ресурсами, как у BMW. Для нового материала можно скопировать [каркас страницы](templates/page.html) в целевую папку. Подставьте заголовок, содержание, изображения и рабочий просмотрщик при необходимости. Замените заглушки, уберите временный `noindex`, добавьте описание, канонический URL и картинку предпросмотра. Папка шаблонов не является разделом каталога.
-- Сохраните переход к коллекции, настройки языка и лицензии зависимостей. Подключайте ресурсы относительно страницы. Сайт работает по префиксу `/3d/`, поэтому пути от корня домена вида `/assets/...` здесь неверны.
-- Веб-модели доступны посетителям для скачивания и распространения. В публичную ветку кладите только предназначенные для публикации файлы. Перед отправкой проверьте метаданные изображений, встроенные данные HTML, права и атрибуцию. Оставьте за пределами репозитория рабочие сцены, личные пути, данные доступа, рабочие записи, зависимости сборки и локальные отчёты. Для BMW не добавляйте звук V12 или ссылку на запись.
-- Пусть главная загружает обложки и интерфейс. Геометрия и ресурсы конкретной машины нужны при открытии её страницы.
+Choose a stable, unique slug using lowercase ASCII letters, digits and single hyphens between words. When updating a published work, preserve its URL and edit the existing entry.
 
-## 3. Добавьте запись и соберите карточки
+Use a self-contained HTML viewer such as the Caterham, or a page with local resources such as the BMW. For a new page, copy [the starter](templates/page.html) to the destination folder. Replace the placeholders, supply the viewer or article, update the title, remove the temporary `noindex` directive and add a description, canonical URL and preview image.
 
-Скопируйте объект из соответствующего шаблона в массив `entries` файла [catalog.json](catalog.json). Порядок элементов задаёт порядок показа.
+Write the page and metadata in English first. Provide a Russian translation, respect the visitor's saved preference and include a return link to the collection. Follow [the design guide](DESIGN.md) for the language key and navigation. Use relative links because the site lives under `/3d/`. A path beginning with `/assets/` would point outside the site.
 
-| Поле | Значение |
+Visitors may download and share the web models. Check embedded HTML data, image metadata, attribution and third-party permissions before publishing. Include dependency licences. Keep working scenes, credentials, private paths, raw recordings, build dependencies and local reports out of the public repository. The BMW release excludes both the V12 recording and its source link.
+
+Keep heavy geometry and viewer resources on individual pages. The home page only needs the interface and card images.
+
+## 3. Add the catalogue entry
+
+Copy the appropriate template object into the `entries` array of [catalog.json](catalog.json). Array order determines display order.
+
+| Field | Meaning |
 | --- | --- |
-| `slug` | Имя конечной папки без слешей. Путь вычисляется по типу. |
-| `kind` | `configurator`, `exploded`, `viewer` открывают автомобиль. `story` открывает материал. |
-| `title` | Название модели либо русский заголовок. |
-| `title_en` | Перевод, если английское название отличается. |
-| `specs` | Две короткие подписи, понятные на обоих языках. |
-| `gallery` | Три разных имени JPEG без пути и расширения. Первое — обложка. |
+| `slug` | The final folder name without slashes. The generator derives the route from the entry kind. |
+| `kind` | Use `configurator`, `exploded` or `viewer` for a car. Use `story` for an article. |
+| `title` | English title or shared model name. |
+| `title_ru` | Russian translation when the title differs. Omit for shared names. |
+| `specs` | Two short details that work in both languages. |
+| `gallery` | Three distinct JPEG stems without paths or extensions. The first is the cover. |
+
+The current catalogue uses version 2. To import a version 1 draft with a translated title, put its English `title_en` in `title`, move the previous Russian title to `title_ru` and remove `title_en`. Shared model names need no change.
 
 ```sh
 python3 tools/catalog.py --write
@@ -49,24 +55,24 @@ python3 tools/catalog.py
 git diff -- index.html catalog.json
 ```
 
-Сценарий обновляет только содержимое секции `#cars` в корневом HTML по [шаблону](templates/card.html). Повторная сборка с теми же данными должна оставить его неизменным. Проверка без `--write` сообщает об устаревших карточках, повторяющихся маршрутах, пропущенных страницах и изображениях. Она не проверяет визуальное качество и работу WebGL.
+The generator replaces only the contents of `#cars` in the root HTML using [the card template](templates/card.html). Repeating a build with the same data should produce identical bytes. A check without `--write` flags stale cards, duplicate routes, missing pages and missing images. Test layout and WebGL separately.
 
-При изменении состава коллекции отдельно просмотрите заголовок и описание страницы, превью соцсетей и текст «О проекте». Обновите упоминания количества машин и примеры в README по смыслу. Когда добавляете статью о существующей машине, дайте прямую ссылку на машину внутри статьи.
+Review the home page title, description, social preview, About copy and README when the collection changes. Update any counts and examples that have become outdated. Link each story to its featured car.
 
-## 4. Проверьте в браузере
+## 4. Check the browser experience
 
-Запустите из корня `python3 -m http.server 8000 --bind 127.0.0.1`. Откройте [локальную коллекцию](http://127.0.0.1:8000/).
+From the root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open the [local collection](http://127.0.0.1:8000/).
 
-1. Переключите карточки и список, пролистайте три изображения новой записи. Откройте её по карточке и по прямому адресу. Проверьте возврат и смену RU/EN.
-2. На широком и узком экранах проверьте подписи, изображения, нажатия, поворот экрана и доступность возврата. Для 3D проверьте вращение, масштаб, основное действие, сброс и сообщения при ошибке. Для статьи проверьте чтение, подписи, воспроизведение разрешённых фрагментов и ссылки.
-3. Откройте обе прежние страницы. На BMW проверьте фары и смену дисков. На Caterham переведите разборку в «Колёса» и обратно. Проверьте отсутствие битых ресурсов и ошибок консоли. Отдельно укажите, какие проверки проводились на реальном телефоне, а какие в узком окне.
+1. Check a fresh visit and direct links in English. Select Russian, open another page, return and confirm the choice persists. Switch back to English. Check both grid and list view and browse all three images.
+2. Check labels, cropping, orientation, control access and navigation on wide and narrow screens. For 3D, test orbit, zoom, the primary action, reset and the error state. For a story, check reading flow, captions, permitted media playback and links.
+3. Revisit both existing cars. Raise the BMW headlights and change wheels. Move the Caterham slider to **Wheels** and back. Look for broken requests and console errors. Distinguish real device results from a narrow desktop viewport.
 
-## 5. Опубликуйте в пределах поручения
+## 5. Release and verify
 
-До отправки проверьте `git status --short`. Добавляйте по именам только файлы публикации. Сверьте `git diff --cached --stat` и содержимое подготовленного изменения. Для автономного HTML с большими встроенными блоками проверьте состав блоков и сравните их контрольные суммы с источником. Повторите проверку каталога.
+Inspect `git status --short` and stage the intended files by name. Review `git diff --cached --stat` and the actual staged changes. For HTML with large embedded payloads, compare the embedded blocks and their checksums with the intended source. Run the catalogue check again.
 
-Для локального макета остановитесь до отправки. При поручении опубликовать используйте обычный коммит в актуальной ветке и `git push origin main` из подготовленной `main`, если разрешено правилами ветки. Если требуется ревью, откройте запрос на слияние в рамках поручения и сообщите его состояние. Не применяйте принудительную отправку.
+For a preview, stop before pushing. For an authorised release, commit the reviewed changes and run `git push origin main` from the current local `main` if branch rules permit. If review is required, open a pull request within the requested scope and report its status. Avoid force pushes.
 
-GitHub Pages публикует корень `main` после обновления. Сохраняйте `.nojekyll`. Проверьте коммит ветки, завершение развёртывания и [живую главную](https://instantiatio.github.io/3d/). Повторите проверку новой записи, прямой ссылки, старых адресов и возврата с нового сайта. Сравните опубликованные файлы с подготовленными. При старом содержимом проверьте кэш и версию ресурса. Успешная отправка в Git сама по себе не подтверждает обновление сайта.
+GitHub Pages serves the root of `main`. Keep `.nojekyll`. Confirm the remote commit, wait for deployment and open the [live collection](https://instantiatio.github.io/3d/). Verify the new entry, direct URL, existing pages and return links over HTTPS. Compare the served assets with the reviewed files. If content is stale, check caching and asset versions. A successful push confirms only the Git update.
 
-При обрыве соединения сначала установите состояние удалённой ветки и Pages. При регрессии исправьте её отдельным коммитом либо отмените только своё изменение через `git revert` в пределах поручения. Сохраните чужие изменения. В результате укажите ссылки, коммит, выполненные проверки и оставшиеся ограничения.
+After a connection failure, check the remote branch and Pages state before retrying. For a regression, issue a corrective commit or revert only your own change with `git revert` when authorised. Preserve others' changes. Report the public links, commit, checks performed and any remaining limitations.

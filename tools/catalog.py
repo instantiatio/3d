@@ -42,14 +42,14 @@ def resource(root, rel):
 
 def generate(root):
     doc = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
-    require(isinstance(doc, dict) and doc.get("version") == 1, "Expected catalog version 1")
+    require(isinstance(doc, dict) and doc.get("version") == 2, "Expected catalog version 2")
     entries = doc.get("entries")
     require(isinstance(entries, list) and entries, "Empty catalog")
     tpl = Template((root / "templates/card.html").read_text(encoding="utf-8"))
     cards, routes = [], set()
     fields = {"slug", "kind", "title", "specs", "gallery"}
     for num, entry in enumerate(entries, 1):
-        require(isinstance(entry, dict) and fields <= set(entry) <= fields | {"title_en"},
+        require(isinstance(entry, dict) and fields <= set(entry) <= fields | {"title_ru"},
                 f"Entry {num}: check fields against templates")
         slug, kind = key(entry["slug"]), key(entry["kind"])
         require(kind in MODES, f"{slug}: unknown kind {kind}")
@@ -64,7 +64,7 @@ def generate(root):
         require(len(set(gallery)) == 3, f"{slug}: repeated gallery image")
         specs = entry["specs"]
         require(isinstance(specs, list) and len(specs) == 2, f"{slug}: expected two specs")
-        alternate = ' data-en="' + label(entry['title_en']) + '"' if 'title_en' in entry else ''
+        alternate = ' data-ru="' + label(entry['title_ru']) + '"' if 'title_ru' in entry else ''
         ru, en, icon = MODES[kind]
         cards.append(tpl.substitute(route=route, title=label(entry["title"]), alternate=alternate,
                                     specs="<i></i>".join(map(label, specs)), gallery=",".join(gallery),

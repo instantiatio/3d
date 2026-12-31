@@ -1,33 +1,35 @@
 # Instantiatio Garage
 
-[Открыть коллекцию](https://instantiatio.github.io/3d/) · [Порядок публикации](PUBLISHING.md) · [Дизайн](DESIGN.md) · [Инструкции для агента](AGENTS.md)
+[Explore the collection](https://instantiatio.github.io/3d/) · [Publish a project](PUBLISHING.md) · [Design guide](DESIGN.md) · [Agent instructions](AGENTS.md)
 
-Garage — открытая коллекция интерактивных автомобилей Instantiatio. Здесь можно примерить на машину другие диски, заглянуть под кузов и проследить, как отдельные узлы складываются в целое. Каждая работа показывает конкретную возможность 3D-моделирования. Истории создания могут сопровождать модели отдельными публикациями.
+Instantiatio Garage is a public collection of interactive 3D cars and stories about how they were built. See how light changes a paint finish, look under a car or separate its assemblies to find out how they fit together.
 
-| Автомобиль | Что попробовать |
+| Car | Try it |
 | --- | --- |
-| [BMW 850i E31](https://instantiatio.github.io/3d/garage/bmw-e31/) | Поднимите фары, смените диски и сравните один цвет в студии и на рассвете. |
-| [Caterham Super Seven 2000](https://instantiatio.github.io/3d/garage/caterham-seven/) | Доведите разборку до этапа «Колёса», осмотрите шасси и соберите автомобиль обратно. Движение узлов условное. |
+| [BMW 850i E31](https://instantiatio.github.io/3d/garage/bmw-e31/) | Raise the headlights, switch wheels and compare the same paint in the studio and at sunrise. |
+| [Caterham Super Seven 2000](https://instantiatio.github.io/3d/garage/caterham-seven/) | Move the slider to **Wheels**, inspect the chassis and put the car back together. The animation illustrates the layout. It does not describe a workshop procedure. |
 
-Веб-модели Instantiatio можно скачивать и распространять. В коллекции опубликованы версии для браузера. Рабочие сцены Blender, внутренние инструменты моделирования и производственные материалы остаются в проектах авторов. У библиотек, шрифтов, сторонних материалов и товарных знаков свои условия.
+The models run in a browser with WebGL 2. English is the default. Select **RU** to use Russian. When browser storage is available, your preference follows you between the collection and both viewers.
 
-## Добавить работу из другого проекта
+You may download and share the Instantiatio web models. The original Blender scenes, modelling tools and working files stay in their source projects. Third-party assets, software, fonts and trademarks remain subject to their respective terms.
 
-Передайте агенту ссылку на [инструкции](https://github.com/instantiatio/3d/blob/main/AGENTS.md) и путь к готовой работе. Например:
+## Bring a project to Garage
 
-> Подготовь модель из указанной папки для Instantiatio Garage. Открой актуальный main в https://github.com/instantiatio/3d и прочитай AGENTS.md. Покажи локальную версию до публикации.
+Start with [AGENTS.md](https://github.com/instantiatio/3d/blob/main/AGENTS.md) on the current main branch and the path to your finished work. For a preview, you can give your agent this instruction.
 
-Для публикации сразу добавьте в поручение «Опубликуй в Instantiatio Garage и проверь публичный адрес». Для этого нужен доступ на запись в репозиторий.
+> Prepare the model in the supplied folder for Instantiatio Garage. Read AGENTS.md in the latest main branch of https://github.com/instantiatio/3d and follow the publishing and design guides. Show me a local preview before publishing.
 
-Карточки описаны в [catalog.json](catalog.json). Веб-страницы лежат в `garage/<slug>/`, истории размещаются в `stories/<slug>/`. Образцы и действующий шаблон карточки находятся в [templates](templates/). Страницы статические, браузеру для показа моделей нужен WebGL 2.
+When you want to go live, ask the agent to publish the approved version and verify its public URL. This requires write access to the repository.
 
-## Проверить локально
+[The catalogue](catalog.json) controls the cards and their order. Interactive pages live in `garage/<slug>/` and stories in `stories/<slug>/`. The [templates](templates/) directory contains example entries, a page starter and the card template used by the generator.
 
-Из корня репозитория с Python 3.10 или новее:
+## Local preview
+
+Run these commands from the repository root with Python 3.10 or newer.
 
 ```sh
 python3 tools/catalog.py
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-[Локальная коллекция](http://127.0.0.1:8000/) работает без сборки JavaScript. Для обновления разметки после изменения каталога выполните `python3 tools/catalog.py --write`. GitHub Pages публикует корень ветки `main` по адресу `/3d/`. Сценарий обновления карточек запускают до отправки изменений.
+Open the [local collection](http://127.0.0.1:8000/). No JavaScript build is needed. After editing the catalogue, run `python3 tools/catalog.py --write` and check the result before committing. GitHub Pages serves the root of `main` under `/3d/`.

@@ -4,13 +4,13 @@ function save(k,v){try{localStorage.setItem('instantiatio.garage.'+k,v)}catch{}}
 function language(lang){
  document.documentElement.lang=lang
  for(const b of all('.locale button'))b.setAttribute('aria-pressed',b.lang===lang)
- for(const e of all('[data-en]')){
-  e.dataset.ru??=e.textContent
+ for(const e of all('[data-ru]')){
+  e.dataset.en??=e.textContent
   e.textContent=e.dataset[lang]
  }
- for(const e of all('[data-title]')){
+ for(const e of all('[data-ru-title]')){
   e.dataset.orig??=e.title
-  e.title=lang==='en'?e.dataset.title:e.dataset.orig
+  e.title=lang==='ru'?e.dataset.ruTitle:e.dataset.orig
   e.setAttribute('aria-label',e.title)
  }
 }
@@ -38,7 +38,7 @@ for(const scene of all('.scene')){
  }
  function button(root,cls,ru,en,action){
   const b=document.createElement('button')
-  b.className=cls;b.title=ru;b.dataset.title=en;b.onclick=action;root.appendChild(b);return b
+  b.className=cls;b.title=en;b.dataset.ruTitle=ru;b.onclick=action;root.appendChild(b);return b
  }
  for(const sign of [-1,1]){
   const next=sign>0
@@ -57,6 +57,6 @@ for(const scene of all('.scene')){
  link.addEventListener('pointercancel',()=>down=null)
  link.addEventListener('click',e=>{if(e.detail&&performance.now()<block)e.preventDefault()})
 }
-function restore(){layout(read('view')==='list'?'list':'grid');language(read('lang')==='en'?'en':'ru')}
+function restore(){layout(read('view')==='list'?'list':'grid');language(read('lang')==='ru'?'ru':'en')}
 restore()
 addEventListener('pageshow',restore)

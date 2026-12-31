@@ -1,19 +1,19 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101113">
 <title>Instantiatio Garage · BMW 850i &amp; Caterham Super Seven 2000</title>
-<meta name="description" content="Интерактивная коллекция Instantiatio. Настройте BMW 850i E31 или разберите и соберите Caterham Super Seven 2000 в 3D прямо в браузере.">
+<meta name="description" content="Explore two interactive 3D cars. Customize the BMW 850i E31 or take apart and reassemble the Caterham Super Seven 2000 in your browser.">
 <meta property="og:title" content="Instantiatio Garage">
 <meta property="og:description" content="BMW 850i E31 · Caterham Super Seven 2000 · Interactive 3D">
 <meta property="og:image" content="https://instantiatio.github.io/3d/assets/bmw-1.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon-instantiatio-white.svg">
 <link rel="canonical" href="https://instantiatio.github.io/3d/">
-<link rel="stylesheet" href="assets/garage.css?v=2daec67b5d">
-<script defer src="assets/garage.js"></script>
+<link rel="stylesheet" href="assets/garage.css?v=8d7294add4">
+<script defer src="assets/garage.js?v=ae97f47860"></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,22 +23,22 @@
 </svg>
 <header>
  <div class="brand"><img src="assets/instantiatio-white.svg" width="40" height="40" alt="">Instantiatio</div>
- <button id="about" data-en="About">О проекте</button>
- <div class="locale"><button lang="ru" aria-pressed="true">RU</button><span>/</span><button lang="en" aria-pressed="false">EN</button></div>
+ <button id="about" data-ru="О проекте">About</button>
+ <div class="locale"><button lang="en" aria-pressed="true">EN</button><span>/</span><button lang="ru" aria-pressed="false">RU</button></div>
 </header>
 <main>
  <div class="heading">
-  <h1>Garage<span>.</span></h1>
+  <h1>Garage.</h1>
   <div class="views">
-   <button id="grid" aria-pressed="true" title="Карточки" data-title="Grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
-   <button id="list" aria-pressed="false" title="Список" data-title="List"><svg viewBox="0 0 24 24"><path d="M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11"/></svg></button>
+   <button id="grid" aria-pressed="true" title="Grid" data-ru-title="Карточки"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></button>
+   <button id="list" aria-pressed="false" title="List" data-ru-title="Список"><svg viewBox="0 0 24 24"><path d="M3 5h3m4 0h11M3 12h3m4 0h11M3 19h3m4 0h11"/></svg></button>
   </div>
  </div>
  <section id="cars">
   <article>
    <div class="scene" data-gallery="bmw-1,bmw-2,bmw-11">
     <img class="photo" alt="" src="assets/bmw-1.jpg" fetchpriority="high" draggable="false">
-    <div class="mode"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 18h2m4 0h12M3 12h11m4 0h3"/><circle cx="10" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="12" r="2"/></svg><span data-en="Configurator">Конфигуратор</span></div>
+    <div class="mode"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 18h2m4 0h12M3 12h11m4 0h3"/><circle cx="10" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="12" r="2"/></svg><span data-ru="Конфигуратор">Configurator</span></div>
    </div>
    <a href="garage/bmw-e31/">
     <div><h2>BMW 850i</h2><div class="specs">E31<i></i>5.0 L V12</div></div>
@@ -48,7 +48,7 @@
   <article>
    <div class="scene" data-gallery="seven-hero,seven-rear,seven-profile">
     <img class="photo" alt="" src="assets/seven-hero.jpg" fetchpriority="high" draggable="false">
-    <div class="mode"><svg viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span data-en="Exploded view">Разборка</span></div>
+    <div class="mode"><svg viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></svg><span data-ru="Разборка">Exploded view</span></div>
    </div>
    <a href="garage/caterham-seven/">
     <div><h2>Caterham</h2><div class="specs">Super Seven 2000<i></i>S3</div></div>
@@ -59,12 +59,12 @@
 </main>
 <footer><span>© 2026 Instantiatio</span><a href="https://github.com/instantiatio/3d" target="_blank" rel="noopener">GitHub <svg><use href="#go"/></svg></a></footer>
 <dialog aria-labelledby="info-title">
- <button id="close" title="Закрыть" data-title="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+ <button id="close" title="Close" data-ru-title="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
  <img width="38" height="38" alt="" src="assets/instantiatio-white.svg">
  <h2 id="info-title">Instantiatio Garage</h2>
- <p data-en="Two interactive cars built in Blender with EWR S34 and DPF Auto. Both run in your browser with Three.js.">Две интерактивные модели автомобилей, созданные в Blender с помощью EWR S34 и DPF Auto. В браузере их показывает Three.js.</p>
- <p data-en="On the BMW 850i from FIRST LIGHT, try different paint and wheel combinations, raise the headlights or look underneath.">Попробуйте подобрать цвет и диски для BMW 850i из фильма FIRST LIGHT, поднимите фары или загляните под машину.</p>
- <p data-en="On the Caterham, drag the slider to separate 26 groups of parts and see how they fit together. The paths illustrate the design and are not service instructions.">У Caterham можно раздвинуть 26 групп деталей и посмотреть, как устроен автомобиль. Траектории условные и служат для наглядности.</p>
- <div class="note"><svg><use href="#cube"/></svg><span data-en="A browser with WebGL 2 is required.">Для просмотра нужен браузер с WebGL 2.</span></div>
+ <p data-ru="Две интерактивные модели автомобилей, созданные в Blender с помощью EWR S34 и DPF Auto. В браузере их показывает Three.js.">Explore two cars built in Blender with EWR S34 and DPF Auto. Three.js brings both models to your browser.</p>
+ <p data-ru="Попробуйте подобрать цвет и диски для BMW 850i из фильма FIRST LIGHT, поднимите фары или загляните под машину.">Try different paint colours and wheels on the BMW 850i from FIRST LIGHT. Raise the headlights or take a look underneath.</p>
+ <p data-ru="У Caterham можно раздвинуть 26 групп деталей и посмотреть, как устроен автомобиль. Траектории условные и служат для наглядности.">Drag the slider to separate 26 groups of parts on the Caterham and see how they fit together. The movement is illustrative and does not show a workshop procedure.</p>
+ <div class="note"><svg><use href="#cube"/></svg><span data-ru="Для просмотра нужен браузер с WebGL 2.">A browser with WebGL 2 is required.</span></div>
 </dialog>
 </body></html>
