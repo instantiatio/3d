@@ -1,0 +1,7 @@
+{
+  "slug": "model-code",
+  "kind": "viewer",
+  "title": "Model name",
+  "specs": ["Series", "Engine"],
+  "gallery": ["model-code-front", "model-code-rear", "model-code-detail"]
+}

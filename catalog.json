@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "slug": "bmw-e31",
+      "kind": "configurator",
+      "title": "BMW 850i",
+      "specs": ["E31", "5.0 L V12"],
+      "gallery": ["bmw-1", "bmw-2", "bmw-11"]
+    },
+    {
+      "slug": "caterham-seven",
+      "kind": "exploded",
+      "title": "Caterham",
+      "specs": ["Super Seven 2000", "S3"],
+      "gallery": ["seven-hero", "seven-rear", "seven-profile"]
+    }
+  ]
+}

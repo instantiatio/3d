@@ -1,0 +1,8 @@
+{
+  "slug": "model-story",
+  "kind": "story",
+  "title": "История модели",
+  "title_en": "Model story",
+  "specs": ["Model name", "01"],
+  "gallery": ["model-story-cover", "model-story-process", "model-story-result"]
+}
