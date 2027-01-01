@@ -3,6 +3,6 @@
   "kind": "story",
   "title": "Model story",
   "title_ru": "История модели",
-  "specs": ["Model name", "01"],
+  "specs": ["Story", "История"],
   "gallery": ["model-story-cover", "model-story-process", "model-story-result"]
 }

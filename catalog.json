@@ -2,25 +2,76 @@
   "version": 2,
   "entries": [
     {
+      "kind": "story",
+      "slug": "dpf-auto",
+      "title": "How Astra and I modelled cars",
+      "title_ru": "Как мы с Астрой моделировали автомобили",
+      "specs": [
+        "Retrospective",
+        "Ретроспектива"
+      ],
+      "gallery": [
+        "story-night",
+        "story-frame",
+        "story-finished"
+      ]
+    },
+    {
+      "kind": "story",
+      "slug": "dpf-auto-guide",
+      "title": "Modelling a car in Blender with DPF Auto",
+      "title_ru": "Моделируем автомобиль в Blender с DPF Auto",
+      "specs": [
+        "Guide",
+        "Руководство"
+      ],
+      "gallery": [
+        "story-skeleton",
+        "story-wire",
+        "story-lamp"
+      ]
+    },
+    {
       "slug": "caterham-seven",
       "kind": "exploded",
       "title": "Caterham",
-      "specs": ["Super Seven 2000", "S3"],
-      "gallery": ["seven-hero", "seven-rear", "seven-profile"]
+      "specs": [
+        "Super Seven 2000",
+        "S3"
+      ],
+      "gallery": [
+        "seven-hero",
+        "seven-rear",
+        "seven-profile"
+      ]
     },
     {
       "slug": "bmw-e31",
       "kind": "configurator",
       "title": "BMW 850i",
-      "specs": ["E31", "5.0 L V12"],
-      "gallery": ["bmw-1", "bmw-2", "bmw-11"]
+      "specs": [
+        "E31",
+        "5.0 L V12"
+      ],
+      "gallery": [
+        "bmw-1",
+        "bmw-2",
+        "bmw-11"
+      ]
     },
     {
       "slug": "w124",
       "kind": "comparison",
       "title": "Mercedes-Benz",
-      "specs": ["230 E", "W124"],
-      "gallery": ["w124-malachit-front", "w124-side", "w124-tail"]
+      "specs": [
+        "230 E",
+        "W124"
+      ],
+      "gallery": [
+        "w124-malachit-front",
+        "w124-side",
+        "w124-tail"
+      ]
     }
   ]
 }

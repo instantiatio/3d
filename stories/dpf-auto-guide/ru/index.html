@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<script>
+try{if(localStorage.getItem('instantiatio.dpf-auto.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}
+</script>
+<title>Как смоделировать автомобиль в Blender с помощью DPF Auto · Instantiatio Garage</title>
+<meta name="description" content="На примере BMW 850i разберём, как подобрать проекции, построить с Астрой каркас кузова и довести до ума подъёмные фары. Каркас можно повертеть, масштаб подложки — рассчитать по своему чертежу, а задания — скопировать в чат.">
+<meta property="og:title" content="Как смоделировать автомобиль в Blender с помощью DPF Auto">
+<meta property="og:description" content="На примере BMW 850i разберём, как подобрать проекции, построить с Астрой каркас кузова и довести до ума подъёмные фары. Каркас можно повертеть, масштаб подложки — рассчитать по своему чертежу, а задания — скопировать в чат.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://instantiatio.github.io/3d/assets/story-skeleton.jpg">
+<link rel="canonical" href="https://instantiatio.github.io/3d/stories/dpf-auto-guide/ru/">
+<link rel="alternate" hreflang="en" href="https://instantiatio.github.io/3d/stories/dpf-auto-guide/">
+<link rel="alternate" hreflang="ru" href="https://instantiatio.github.io/3d/stories/dpf-auto-guide/ru/">
+<link rel="alternate" hreflang="x-default" href="https://instantiatio.github.io/3d/stories/dpf-auto-guide/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon-instantiatio-white.svg">
+<link rel="stylesheet" href="../../../assets/story.css">
+<script defer src="../../../assets/story-ru.js"></script>
+<script defer src="../../../assets/e31-curves.js"></script>
+<script defer src="../../../assets/modelling-ru.js"></script>
+</head>
+<body>
+<header><div><a class="brand" href="../../../ru/"><img src="../../../assets/instantiatio-white.svg" width="35" height="35" alt="Instantiatio"><span aria-hidden="true">Instantiatio</span></a><a href="#contents">Оглавление</a><a href="../../../ru/#garage">Garage ↗</a><nav class="story-locale" aria-label="Язык"><a lang="en" hreflang="en" href="../">EN</a><span>/</span><a lang="ru" hreflang="ru" href="./" aria-current="page">RU</a></nav><button type="button" id="theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path class="moon" d="M20.7 14a9 9 0 0 1-10.8-10.8A9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span>Тёмная тема</span></button></div><div id="progress"></div></header>
+<main>
+<div class="intro"><small>Практическое руководство &nbsp; / &nbsp; Blender + ИИ</small>
+<h1>Как смоделировать автомобиль в Blender <span>с помощью DPF Auto</span></h1><p>На примере BMW 850i разберём, как подобрать проекции, построить с Астрой каркас кузова и довести до ума подъёмные фары. Каркас можно повертеть, масштаб подложки — рассчитать по своему чертежу, а задания — скопировать в чат.</p><div class="quick"><a class="go primary" href="DPF-Auto-0.4.zip" download>Скачать DPF Auto 0.4 и README ↓</a><a href="#kit">Как начать</a></div></div>
+<nav id="contents" aria-label="Оглавление"><div class="kicker">Оглавление</div>
+<div class="grid"><a href="#purpose"><img src="../../../assets/stories/t-wire.webp" width="560" height="280" alt=""><span><em>01</em>Что делает DPF</span></a>
+<a href="#kit"><img src="../../../assets/stories/t-classic.webp" width="560" height="280" alt=""><span><em>02</em>С чего начать</span></a>
+<a href="#sources"><img src="../../../assets/stories/t-realback.webp" width="560" height="280" alt=""><span><em>03</em>Фотографии и виды</span></a>
+<a href="#scale"><img src="../../../assets/stories/t-drawing.webp" width="560" height="280" alt=""><span><em>04</em>Размеры и масштаб</span></a>
+<a href="#frame"><img src="../../../assets/stories/t-skeleton.webp" width="560" height="280" alt=""><span><em>05</em>Каркас из кривых</span></a>
+<a href="#review"><img src="../../../assets/stories/t-win.webp" width="560" height="280" alt=""><span><em>06</em>Проверка каркаса</span></a>
+<a href="#surface"><img src="../../../assets/stories/t-sketch.webp" width="560" height="280" alt=""><span><em>07</em>От линий к сетке</span></a>
+<a href="#details"><img src="../../../assets/stories/t-lamp.webp" width="560" height="280" alt=""><span><em>08</em>Работа с деталями</span></a>
+<a href="#finish"><img src="../../../assets/stories/t-cat.webp" width="560" height="280" alt=""><span><em>09</em>Готовая модель</span></a></div></nav>
+<section id="purpose"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>01 &nbsp; / &nbsp; Что делает DPF</div>
+<h2>Как объяснить Астре форму автомобиля</h2>
+<p>Посмотрите на капот BMW 850i. От решётки к лобовому стеклу тянутся два ребра. Попросите Астру сделать их поострее, и она вполне может с этим справиться. Только как вы узнаете, что на капоте появился нужный рельеф, если в новом ракурсе на него просто иначе падает свет?</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="real" aria-pressed="true">Фотография</button><button data-key="hoodmarks" aria-pressed="false">Линии капота</button><button data-key="frontframe" aria-pressed="false">Каркас</button><button data-key="v8corner" aria-pressed="false">Поверхность</button></div>
+<a class="zoom" href="../../../assets/stories/real.webp" aria-label="Увеличить · Фотография"><img loading="lazy" src="../../../assets/stories/real.webp" width="1750" height="1175" alt="Фотография"></a><figcaption>Попробуйте проследить одно ребро от самого носа машины. На рабочем эскизе у каждого ребра две линии. Одна идёт по гребню, другая показывает, где склон переходит в плоскость капота.</figcaption></figure>
+<p>Теперь у Астры есть вполне конкретная задача. Провести обе линии, показать поперечный разрез между ними, а когда мы договоримся о форме, воспроизвести этот разрез на сглаженной поверхности. Можно менять освещение сколько угодно. Разрез останется тем же.</p>
+<p>Такие приёмы мы собрали в <strong>DPF Auto</strong>. DPF расшифровывается как Domain Principle Framework. В основе лежит FPF (First Principles Framework) Анатолия Левенчука. Из него мы взяли общий принцип работы с методами. У каждого метода есть условия применения, порядок действий, пример и способ проверить результат.</p>
+<p>Для Астры это скилл из 30 связанных методов. Если, например, на гладком борту после вырезания двери сломался блик, она может найти способ проверить стык, вернуться к общей поверхности и разобраться, где появилась ошибка.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="plush" aria-pressed="true">Общая поверхность</button><button data-key="sketch" aria-pressed="false">План рёбер</button><button data-key="wire" aria-pressed="false">Сетка в Blender</button><button data-key="zebra" aria-pressed="false">Отражения</button></div>
+<a class="zoom" href="../../../assets/stories/plush.webp" aria-label="Увеличить · Общая поверхность"><img loading="lazy" src="../../../assets/stories/plush.webp" width="1920" height="1673" alt="Общая поверхность"></a><figcaption>На схеме с Mercedes W124 общая поверхность задаёт изгиб сразу для нескольких панелей. Эскиз помогает выбрать направление рёбер сетки. По отражению полос на готовом кузове легче заметить вмятину.</figcaption></figure>
+<p><strong>Пока мы проверяли DPF Auto только на GPT 6.3 Astra.</strong> На BMW мы отрабатывали сами методы. На Caterham Super Seven испытали уже собранную версию 0.4. Здесь я покажу, как сегодня взялся бы с ней за BMW.</p></section>
+<section id="kit"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>02 &nbsp; / &nbsp; С чего начать</div>
+<h2>Договоритесь с Астрой, где остановиться</h2>
+<p>Скачайте архив и распакуйте его в папку проекта. Внутри два текстовых файла. В README я собрал подсказки для первого сеанса. Сам скилл находится в <strong>3DM.Auto-0.4.md</strong>. Приложите его к чату вместе с фотографиями и чертежами или укажите Астре путь к файлам.</p>
+<div class="quick files"><a class="go primary" href="DPF-Auto-0.4.zip" download>Скачать комплект .zip ↓</a><a class="go" href="3DM.Auto-0.4.md" download>Только DPF ↓</a><a class="go" href="README.md" download>README.md ↓</a></div>
+<details id="readme"><summary>Прочитать README здесь</summary><article><h3>DPF Auto 0.4 для Blender</h3>
+<p>В комплекте лежит <a href="3DM.Auto-0.4.md" download>3DM.Auto-0.4.md</a> — экспериментальная редакция от 29 декабря 2026 года. В файле собраны 30 связанных методов моделирования автомобиля по фотографиям и чертежам. Их можно читать самому или дать ИИ как скилл. Пока мы проверяли DPF Auto только на GPT 6.3 Astra.</p>
+<h3>Как начать</h3>
+<ol>
+<li>Положите <code>3DM.Auto-0.4.md</code> в папку нового проекта или приложите его к чату вместе с изображениями. Этот README помогает начать работу. Сами методы находятся в файле <code>3DM.Auto-0.4.md</code>.</li>
+<li>Укажите модель, год, исполнение, масштаб и назначение. Для физической модели уточните материал и способ изготовления. Попросите Астру учитывать <code>3DM.Auto.26</code> уже при компоновке. Соберите исходные фотографии, ортогональные проекции и известные размеры. Подпишите, какие детали хотите взять с другого экземпляра. Оставьте один косой ракурс для проверки, если снимков достаточно.</li>
+<li>Дайте Астре доступ к рабочей копии сцены Blender и папке для результатов. Для работы с этим текстом ничего не нужно устанавливать в Blender. В наших опытах использовался Blender 5.3.1. Если Астра не может управлять Blender, попросите её подготовить скрипт на Python. Просмотрите его, выполните в отдельной сцене и верните Астре рендеры и результаты измерений.</li>
+<li>Скопируйте задание ниже и замените пример своими данными. Сначала посмотрите на компоновку и каркас, затем решите, где делать первую пробу поверхности.</li>
+</ol>
+<h3>Первое задание</h3>
+<blockquote>
+<p>Прочитай 3DM.Auto-0.4.md, начни с 3DM.Reference:4. Сделаем BMW 850i E31 в масштабе 1:24 для просмотра со всех сторон и крупного плана фар. Длина автомобиля 4780 мм, база 2684 мм. Работай в новой версии сцены. Покажи, какие файлы видишь и можешь ли ты запускать Blender.</p>
+<p>Разбери источники и выбери согласованные виды. Отметь расхождения и предположения. Покажи привязку центров колёс, проверь независимый размер. Поставь колёса и крупные объёмы. Построй в отдельной коллекции редактируемый каркас из кривых Безье и проверь его по 3DM.Auto.29.</p>
+<p>Покажи профиль, план, оба торца, три четверти и сечение капота. Приложи виды с подложкой и без неё. Отметь всё, что пока нельзя проверить. Сохрани отдельный файл .blend. На каркасе остановись для обсуждения.</p>
+</blockquote>
+<p>Если у вас только фотографии, сообщите об этом. Дайте хотя бы один надёжный размер, если он известен. В остальных случаях сохраняйте условный масштаб. Попросите подобрать камеры для фотографий. Сгенерированные виды подходят для обсуждения гипотез. Размеры и положение деталей проверяйте по исходным наблюдениям.</p>
+<h3>Где искать ответ</h3>
+<table>
+<thead>
+<tr>
+<th>Задача</th>
+<th>Раздел в 3DM.Auto-0.4.md</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Понять ход работы с нуля</td>
+<td>3DM.Reference:4</td>
+</tr>
+<tr>
+<td>Выбрать исполнение и разобраться с видами</td>
+<td>3DM.Auto.11, 3DM.Auto.1–4</td>
+</tr>
+<tr>
+<td>Расставить колёса и построить каркас</td>
+<td>3DM.Auto.12, 3DM.Auto.13</td>
+</tr>
+<tr>
+<td>Проверить готовые кривые</td>
+<td>3DM.Auto.29</td>
+</tr>
+<tr>
+<td>Выбрать ход рёбер и проверить первый участок</td>
+<td>3DM.Auto.14, 3DM.Auto.5–6, 3DM.Auto.30</td>
+</tr>
+<tr>
+<td>Перейти к кузову, панелям и деталям</td>
+<td>3DM.Auto.15, 3DM.Auto.7–8, 3DM.Auto.16–25</td>
+</tr>
+<tr>
+<td>Понять причину расхождения или провала</td>
+<td>3DM.Auto.9–10, 3DM.Auto.28</td>
+</tr>
+<tr>
+<td>Оценить толщины и соединения физической модели</td>
+<td>3DM.Auto.26</td>
+</tr>
+<tr>
+<td>Проверить сборку после правок</td>
+<td>3DM.Auto.27</td>
+</tr>
+</tbody></table>
+<p>В начале самого DPF есть раздел <code>3DM.Auto Readme</code> с примерами разных точек входа. Чтобы найти метод, ищите по строке <code>3DM.Auto.29 -</code>. Обозначение <code>3DM.Auto.29:4</code> ведёт к действиям внутри метода. В разделе 5 приведён пример, в 7 — проверка, в 12 — связанные методы.</p>
+<h3>Как продолжить</h3>
+<p>После согласования каркаса попросите построить один характерный участок. На BMW удобно взять переход от капота через крыло к фаре. Сравните форму после сглаживания с обводами и с промежуточным сечением. Для эскиза направления рёбер пригодится ImageGen. Если он недоступен, предложите Астре проложить ряды кривыми поверх вида из камеры Blender.</p>
+<p>Сохраняйте удачные версии. Для каждой правки называйте деталь, желаемое изменение и то, что должно остаться на месте. Просите общий вид, крупный план и те же ракурсы после повторного открытия файла. Для движущихся деталей проверяйте и промежуточные положения.</p>
+<p>Вы выбираете характер машины, пропорции в спорных местах и глубину проработки. Методика оставляет эти решения автору. Если задача связана с изготовлением, отдельно проверьте размеры, толщины, зазоры, соединения и ограничения процесса.</p>
+<h3>Состав и границы</h3>
+<p>Комплект содержит эту памятку и неизменённый файл методики. Фотографии конкретной машины, рабочие сцены, Blender и инструменты управления им в архив не входят. История наших чатов, EWR и отдельная копия FPF для старта не нужны. У других моделей ИИ результаты применения этой версии пока не проверялись.</p>
+</article></details>
+<p>Для работы понадобится Blender. Дайте Астре доступ к рабочей копии сцены. Если она не может запускать Blender, попросите её написать скрипт на Python. Проверьте его, запустите в новой сцене и покажите Астре, что получилось. Сам файл DPF устанавливать в Blender не надо.</p>
+<p>Я заранее решаю, что зритель сможет сделать с машиной. Если он сможет поднять фары и заглянуть внутрь, у нас появятся корпуса, крепления и механизм подъёма. Для дальнего плана с закрытыми фарами я бы на них времени не тратил.</p>
+<p>Если собираетесь делать физическую модель, сразу скажите об этом Астре и попросите её с самого начала применять 3DM.Auto.26. Масштаб, материал и способ изготовления влияют даже на то, сколько места оставить под колесо.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="road" aria-pressed="true">Общий вид</button><button data-key="closed" aria-pressed="false">Фары закрыты</button><button data-key="opaque" aria-pressed="false">Фары подняты</button><button data-key="driverseat" aria-pressed="false">Из салона</button></div>
+<a class="zoom" href="../../../assets/stories/road.webp" aria-label="Увеличить · Общий вид"><img loading="lazy" src="../../../assets/stories/road.webp" width="1880" height="740" alt="Общий вид"></a><figcaption>Выберите самый требовательный ракурс. Здесь с водительского места видны приборы, подрулевые переключатели и даже щётки у основания стекла.</figcaption></figure>
+<p>Начните с этого задания. Подставьте свою машину, размеры и назначение модели. Первый результат, который я хочу увидеть, — каркас, по которому уже можно узнать автомобиль.</p>
+<aside class="ask"><div><b>Первое задание</b><button class="go copy">Скопировать</button></div><p>Прочитай 3DM.Auto-0.4.md, начни с 3DM.Reference:4. Делаем BMW 850i E31 в масштабе 1:24 для кругового обзора и крупного плана подъёмных фар. Длина 4780 мм, колёсная база 2684 мм. Проверь доступ к исходникам и Blender. Работай в новой версии сцены. Согласуй проекции по центрам колёс, проверь длину и отметь расхождения. Расставь колёса, наметь объёмы и построй редактируемый каркас из кривых Безье. Проверь его по 3DM.Auto.29. Покажи четыре вида с подложкой и без неё, три четверти и сечение капота. Сохрани .blend и остановись на каркасе.</p></aside></section>
+<section id="sources"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>03 &nbsp; / &nbsp; Фотографии и виды</div>
+<h2>Начните с лучших проекций, какие сможете найти</h2>
+<p>Если у меня есть лишний вечер, я потрачу его на поиски хороших ортогональных проекций. На таких видах дальнее колесо того же размера, что и ближнее. Совместите виды сбоку и сверху в одном масштабе. Теперь через центр колеса можно провести вертикаль и сразу увидеть, где на виде сверху проходит ось.</p>
+<p>В идеале нужны вид сбоку, вид сверху, спереди и сзади. Ищите одну модификацию и один год выпуска. Проверьте хотя бы форму бамперов, зеркала, стойки крыши и колёса. На большом листе с красивыми линиями вполне могут оказаться четыре слегка разные машины.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="rside" aria-pressed="true">Сбоку</button><button data-key="rtop" aria-pressed="false">Сверху</button><button data-key="rfront" aria-pressed="false">Спереди</button><button data-key="rback" aria-pressed="false">Сзади</button></div>
+<a class="zoom" href="../../../assets/stories/rside.webp" aria-label="Увеличить · Сбоку"><img loading="lazy" src="../../../assets/stories/rside.webp" width="1750" height="572" alt="Сбоку"></a><figcaption>Четыре вида с одного листа BMW. Сбоку удобно смотреть высоту крыши, сверху — как кузов сужается к носу. На торцевых видах видно, насколько верх кабины уже кузова.</figcaption></figure>
+<p>Теперь найдите фотографии в три четверти, спереди и сзади. На них я смотрю, как одна поверхность перетекает в другую. Обратите внимание, как закругляется заднее крыло у фонаря. Даже если у вас есть все четыре проекции, мысленно восстановить по ним этот угол непросто.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="realback" aria-pressed="true">Сзади</button><button data-key="real" aria-pressed="false">Спереди</button></div>
+<a class="zoom" href="../../../assets/stories/realback.webp" aria-label="Увеличить · Сзади"><img loading="lazy" src="../../../assets/stories/realback.webp" width="1750" height="1151" alt="Сзади"></a><figcaption>Фотографии <a href="https://www.press.bmwgroup.com/global/photo/compilation/T0182402EN/timelessly-alluring%3A-25-years-of-the-bmw-8-series?language=en">BMW Group</a>. Если кадров достаточно, отложите один для проверки. Интересно, узнаете ли вы в нём модель, когда Астра подберёт такую же камеру в Blender.</figcaption></figure>
+<p><strong>А если есть только фотографии?</strong> Начните с самого дальнего бокового кадра. Найдите ещё два-три ракурса, где видны те же ориентиры. Попросите Астру подобрать для каждого снимка положение камеры и фокусное расстояние по колёсам, углам стёкол и стойкам. Один и тот же объём должен подходить сразу к нескольким снимкам.</p>
+<p>Если известна база, задайте по ней масштаб модели. Без надёжного размера оставьте масштаб условным. Для места, которое нигде не видно, попросите два варианта сечения и сравните их в косом ракурсе. Иногда быстрее найти ещё одну фотографию.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="gen" aria-pressed="true">Профиль</button><button data-key="gentop" aria-pressed="false">Вид сверху</button><button data-key="angle" aria-pressed="false">Три четверти</button></div>
+<a class="zoom" href="../../../assets/stories/gen.webp" aria-label="Увеличить · Профиль"><img loading="lazy" src="../../../assets/stories/gen.webp" width="2172" height="724" alt="Профиль"></a><figcaption>Эти виды нам нарисовала ImageGen. Удобно обсуждать обводы. Но когда мы привели профиль к длине BMW, база получилась около 112,8 мм. В нашем масштабе нужно 111,83 мм.</figcaption></figure>
+<p>Советую держать такие картинки в отдельной папке. Иначе очень легко построить машину по рисунку ИИ, свериться с ним же и остаться чрезвычайно довольным точностью.</p></section>
+<section id="scale"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>04 &nbsp; / &nbsp; Размеры и масштаб</div>
+<h2>Совместите оси колёс. Затем проверьте бамперы</h2>
+<p>Колёсная база BMW — 2684 мм. Я делаю модель в масштабе 1:24, поэтому расстояние между осями в Blender должно быть 2684 / 24 ≈ 111,83 мм. На боковом виде измеряю расстояние между центрами ступиц. Делю 111,83 мм на это расстояние в пикселях и получаю размер одного пикселя в масштабе модели.</p>
+<figure class="sheet"><div class="paper"><a class="zoom" href="../../../assets/stories/drawing.webp"><img loading="lazy" src="../../../assets/stories/drawing.webp" width="1977" height="1001" alt="Ортогональные виды BMW E31. Отмечены оси колёс на виде сбоку."></a><i></i></div><figcaption>На чертеже <a href="https://getoutlines.com/blueprints/13833/1989-bmw-850-e31-coupe-blueprints">Outlines</a> между центрами колёс 756,8 пикселя. Нажмите на чертёж, чтобы рассмотреть оригинал без разметки.</figcaption></figure><form class="calc"><div><b>Масштаб подложки в Blender</b><button class="go" type="reset">Вернуть BMW</button></div><div class="fields"><label>База автомобиля, мм<input inputmode="decimal" value="2684" maxlength="12"></label><label>Масштаб 1 к …<input inputmode="decimal" value="24" maxlength="12"></label><label>База на рисунке, px<input inputmode="decimal" value="756,8" maxlength="12"></label><label>Ширина листа, px<input inputmode="decimal" value="1977" maxlength="12"></label></div><output aria-live="polite"></output></form>
+<p>Умножьте размер пикселя на ширину всей картинки вместе с полями. Получится ширина подложки. Если вырезали из листа один вид, подставьте новую ширину. После изменения разрешения ещё раз измерьте расстояние между ступицами.</p>
+<p>Теперь проверьте размер, которого не было в расчёте. У нашей BMW от бампера до бампера на рисунке примерно 1348,5 пикселя. Получается 199,27 мм. По паспорту длина машины 4780 мм, то есть 199,17 мм в нашем масштабе. С такой разницей на этом чертеже можно работать.</p>
+<details><summary>Как расположить виды в Blender</summary><p>В новой сцене мы выбрали метрические единицы, Unit Scale 0,001 и миллиметры. Одна единица сцены соответствует миллиметру модели. Начало координат удобно поставить в середину передней оси. Ось X направить влево по ходу машины, Y — к багажнику, Z — вверх. Плоскость дороги окажется ниже нуля на радиус колеса.</p><p>Разместите виды как изображения-подложки в соответствующих ортогональных окнах. Сбоку и сверху совместите обе оси. На виде спереди и сзади совместите плоскость симметрии и линию дороги. Проверьте ширину кузова без зеркал 1855 / 24 ≈ 77,29 мм и высоту 1340 / 24 ≈ 55,83 мм. Сохраните подложки в отдельной коллекции.</p></details>
+<p>А если колёса на месте, а нос уехал? Сравните передний и задний свесы по отдельности. Проверьте, тот ли бампер на рисунке. Растянув весь вид до нужной длины, вы снова сдвинете колёса. Именно так одно сомнительное место на чертеже превращается в десяток поправок на кузове.</p></section>
+<section id="frame"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>05 &nbsp; / &nbsp; Каркас из кривых</div>
+<h2>Проведите главные линии кузова</h2>
+<p>Сначала попросите Астру поставить колёса и наметить простыми объёмами моторный отсек, кабину и багажник. Посмотрите на машину сбоку. Где заканчивается длинный низкий нос BMW? Где крыша переходит в заднее стекло? На этом этапе у Астры ещё нет ни фар, ни решётки, за которыми можно спрятать промах в пропорциях.</p>
+<p>Попросите её провести главные обводы кривыми Безье. У такой кривой можно передвинуть точку и повернуть её направляющие, меняя крутизну изгиба. Попросите Астру дать имена кривым и сохранить по отдельности осевую линию кузова, плечо над колёсами, порог, арки и контуры стёкол. Тогда вы сможете попросить, например, приподнять задний угол бокового окна и оставить линию крыши на месте.</p>
+<figure><div class="pair"><img loading="lazy" src="../../../assets/stories/over.webp" width="1750" height="875" alt="С обводами"><img loading="lazy" src="../../../assets/stories/angle.webp" width="1750" height="875" alt="Эскиз"><b>Эскиз</b><b>С обводами</b><i aria-hidden="true"></i><input type="range" value="50" aria-label="Доля первого кадра · Эскиз"></div><figcaption>Сдвиньте границу влево. На рисунке удобно договориться, какие линии важны. Теперь нужно найти для них место в пространстве. <span class="originals"><a href="../../../assets/stories/angle.webp" class="zoom">Эскиз</a> · <a href="../../../assets/stories/over.webp" class="zoom">С обводами</a></span></figcaption></figure>
+<p>У Астры в разделе 3DM.Auto.29 есть хороший вопрос. Что изменится, если мысленно убрать эту линию? Без гребня изменится форма капота. Без зазора между дверью и крылом борт останется таким же выпуклым. А светлая полоса на крыле и вовсе может оказаться отражением. Я прошу Астру разложить линии по этим признакам, прежде чем строить по ним поверхность.</p>
+<p>Возьмём гребень на капоте. Сверху видно, где он начинается и как расходятся линии к лобовому стеклу. Сбоку видна высота. А спереди видно, как сечение капота понижается к крыльям. Попросите Астру провести одну пространственную кривую и показать её сразу во всех трёх видах.</p>
+<figure class="viewer"><div class="controls" role="group" aria-label="Вид"><button data-turn="angle" aria-pressed="true">Три четверти</button><button data-turn="side" aria-pressed="false">Сбоку</button><button data-turn="top" aria-pressed="false">Сверху</button><button data-turn="front" aria-pressed="false">Спереди</button><button data-turn="back" aria-pressed="false">Сзади</button></div><canvas tabindex="0" aria-label="Каркас BMW 850i. Вращайте перетаскиванием или стрелками клавиатуры.">Каркас BMW E31</canvas><div class="controls" role="group" aria-label="Выделить линии"><button data-focus="all" aria-pressed="true">Весь каркас</button><button data-focus="hood" aria-pressed="false">Рельеф капота</button><button data-focus="glass" aria-pressed="false">Проём окна</button></div><figcaption><span id="legend"></span> Вращайте каркас мышью, пальцем или стрелками. Здесь 110 сплайнов из рабочей сцены BMW v6. В этой версии мы ещё уточняли расстояние между осями.</figcaption></figure>
+<p>Выберите «Рельеф капота» и посмотрите сверху. Теперь поверните машину носом к себе. Видите, как близко друг к другу идут гребень и основание ската? Если оставить одну линию, Астре придётся самой догадаться, насколько резким я хочу сделать переход.</p>
+<p>Особенно внимательно я смотрю на концы кривых. Должно ли ребро закончиться у щели между панелями? А может, продолжиться на другой детали? Даже очень точная линия мало поможет, пока мы этого не решили.</p>
+<aside class="ask"><div><b>Задание на один обвод</b><button class="go copy">Скопировать</button></div><p>Покажи гребень выштамповки капота и основание ската разными цветами. Сними несколько поперечных сечений от носа до стекла. Покажи, где меняется ширина ската, где он становится ниже и как заканчивается. Сверь с косым снимком. Если высоту нельзя определить, покажи пологий и резкий варианты в одном свете.</p></aside></section>
+<section id="review"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>06 &nbsp; / &nbsp; Проверка каркаса</div>
+<h2>Выключите подложку</h2>
+<p>На фотографии под зелёными линиями всё ещё прекрасно видна BMW. На время уберите фотографию. Узнаёте именно эту машину? Я обычно замечаю слишком высокую кабину или тяжёлый нос именно в этот момент.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="v6side" aria-pressed="true">По подложке</button><button data-key="win" aria-pressed="false">Окно</button><button data-key="v6arch" aria-pressed="false">Арка</button><button data-key="skeleton" aria-pressed="false">Одни кривые</button></div>
+<a class="zoom" href="../../../assets/stories/v6side.webp" aria-label="Увеличить · По подложке"><img loading="lazy" src="../../../assets/stories/v6side.webp" width="1750" height="583" alt="По подложке"></a><figcaption>На первых трёх кадрах показана подгонка шестой версии. Последний кадр даёт представление о каркасе без подложки на более раннем этапе. Каркас шестой версии можно повертеть выше.</figcaption></figure>
+<p>Теперь верните картинку и приблизьте боковое окно. На нашей рабочей подложке зеркало закрывает часть нижней кромки окна. Там можно продолжить кривую на глаз. Прежде чем просить Астру ещё точнее подогнать линию, стоит выяснить, какую часть окна она вообще видит.</p>
+<p>На 830 видимых точках контура мы получили медианное расхождение 2,63 пикселя до правки и 0,07 после неё. Отлично совпали с картинкой! И всё же база самого каркаса оставалась 112,75 мм вместо 111,83. В следующей версии пришлось отдельно поправить расстояние между осями и оба свеса.</p>
+<p><strong>Когда уже можно переходить к сетке?</strong> Я прошу показать три вещи.</p>
+<ol><li>Размеры. Сошлись ли колёсная база, длина, ширина и высота? Где мы сознательно оставили расхождение и почему?</li><li>Форму. Видны ли на косом ракурсе характерный наклон стоек, изгиб крыши и переход капота в крыло? Что показало фото, которое мы отложили?</li><li>Связи между линиями. Где они сходятся, где идут рядом и на каком участке одна должна плавно исчезнуть? Как это выглядит в сечении?</li></ol>
+<p>Если я ещё сомневаюсь в наклоне стойки, лучше исправить его сейчас. Заодно попрошу Астру сохранить каркас в отдельном файле. Когда к стойке уже подогнаны стекло, дверь, уплотнитель и зеркало, цена такого решения совсем другая.</p></section>
+<section id="surface"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>07 &nbsp; / &nbsp; От линий к сетке</div>
+<h2>Постройте для начала одно крыло</h2>
+<p>Я выбираю место, где сходится сразу несколько трудных вещей. У BMW это передний угол. Здесь надо провести выштамповку к носу, обогнуть фару и перейти на крыло. По такой пробе быстро становится понятно, хватило ли наших обводов.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="frontframe" aria-pressed="true">Обводы</button><button data-key="sketch" aria-pressed="false">Рисунок ImageGen</button><button data-key="front" aria-pressed="false">Рёбра в Blender</button></div>
+<a class="zoom" href="../../../assets/stories/frontframe.webp" aria-label="Увеличить · Обводы"><img loading="lazy" src="../../../assets/stories/frontframe.webp" width="1380" height="810" alt="Обводы"></a><figcaption>Сравните направление рядов на рисунке и на сетке. Рисунок подсказывает, как обойти угол. Число граней и положение вершин Астра подбирает уже в Blender.</figcaption></figure>
+<p>Для начала попросите ImageGen нарисовать поверх машины редкую сетку из четырёхугольников. Удобно видеть, куда побежит целый ряд полигонов. Если ImageGen под рукой нет, попросите Астру наметить несколько рядов кривыми прямо в Blender.</p>
+<p>Затем пусть Астра построит по каркасу общую гладкую поверхность, Guide Mesh. Пока можно пройти прямо поверх будущих зазоров между панелями. Когда общий изгиб вас устроит, по этой поверхности можно будет уложить и край капота, и соседний край крыла.</p>
+<figure><div class="pair"><img loading="lazy" src="../../../assets/stories/base.webp" width="1920" height="1037" alt="После сглаживания"><img loading="lazy" src="../../../assets/stories/wire.webp" width="1920" height="1037" alt="Сетка"><b>Сетка</b><b>После сглаживания</b><i aria-hidden="true"></i><input type="range" value="50" aria-label="Доля первого кадра · Сетка"></div><figcaption>В Blender модификатор Subdivision Surface сглаживает сетку. Сравнивать кузов с каркасом нужно с включённым сглаживанием. <span class="originals"><a href="../../../assets/stories/wire.webp" class="zoom">Сетка</a> · <a href="../../../assets/stories/base.webp" class="zoom">После сглаживания</a></span></figcaption></figure>
+<p>Попросите показать разрез между двумя местами, по которым Астра подгоняла поверхность. На нашем капоте гребень и ось однажды оказались ровно на заданной высоте, а между ними металл провалился. Увидеть это помог ещё один взгляд на форму в разрезе.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="zbefore" aria-pressed="true">Первая проба</button><button data-key="zafter" aria-pressed="false">После исправления</button><button data-key="zebra" aria-pressed="false">Весь кузов</button></div>
+<a class="zoom" href="../../../assets/stories/zbefore.webp" aria-label="Увеличить · Первая проба"><img loading="lazy" src="../../../assets/stories/zbefore.webp" width="1160" height="627" alt="Первая проба"></a><figcaption>Ещё один способ найти дефект — отразить в кузове светлые полосы. Смотрите, что происходит с полосой у угла заднего стекла. Если там не задумано ребро, резкий поворот блика стоит исследовать.</figcaption></figure>
+<aside class="ask"><div><b>Проба перед сборкой кузова</b><button class="go copy">Скопировать</button></div><p>Сделай пробный участок от капота до крыла по 3DM.Auto.14 и 3DM.Auto.5–6. Сохрани каркас. Покажи редкую сетку, результат после Subdivision Surface и отражения полос. По 3DM.Auto.30 сравни сечения с каркасом и проверь промежутки между направляющими. Покажи самое слабое место крупно. До обсуждения не распространяй сетку на весь кузов.</p></aside>
+<p>Прежде чем продолжать ряды по всему кузову, найдите место, где изгиб меняется сильнее всего. Повторите пробу там. На BMW я бы проверил ещё и угол у заднего стекла. Сохраните общую поверхность отдельной версией. Теперь пора отделять панели, прорезать проёмы, делать толщину кромок и зазоры. После каждого разреза снова посмотрите на отражение.</p></section>
+<section id="details"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>08 &nbsp; / &nbsp; Работа с деталями</div>
+<h2>Покажите Астре, куда смотреть</h2>
+<p>Вот где для меня началось самое приятное. Я мог рассматривать машину и заниматься той деталью, которая меня в этот момент интересовала. Попробуйте найти на этих двух кадрах разницу в форме капота.</p>
+<figure><div class="pair"><img loading="lazy" src="../../../assets/stories/v8corner.webp" width="1660" height="840" alt="Версия 8"><img loading="lazy" src="../../../assets/stories/v7corner.webp" width="1660" height="840" alt="Версия 7"><b>Версия 7</b><b>Версия 8</b><i aria-hidden="true"></i><input type="range" value="50" aria-label="Доля первого кадра · Версия 7"></div><figcaption>Смотрите на передний край капота, чуть ближе к центру машины, чем крышка фары. Проследите, что происходит с ребром выштамповки за поперечным швом. <span class="originals"><a href="../../../assets/stories/v7corner.webp" class="zoom">Версия 7</a> · <a href="../../../assets/stories/v8corner.webp" class="zoom">Версия 8</a></span></figcaption></figure>
+<p>Мне хотелось, чтобы ребро читалось и на узкой панели перед капотом. Можно нарисовать продолжение пером прямо поверх рендера. Можно попросить словами. Главное, назвать и то, что уже нравится и должно остаться на месте.</p>
+<aside class="ask"><div><b>Точечная правка</b><button class="go copy">Скопировать</button></div><p>Продолжи выштамповку через поперечный шов на панель над оптикой. Сохрани ширину зазора, форму крышки фары и силуэт носа. Покажи оба варианта в одном свете из той же камеры. Добавь вид вдоль шва с низкой точки.</p></aside>
+<p>С фарами мне уже хотелось посмотреть, до чего Астра дойдёт сама. Советую доставить себе это удовольствие. Назовите деталь, дайте крупную фотографию и попросите показать, как всё устроено внутри.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="closed" aria-pressed="true">Крышки</button><button data-key="lit" aria-pressed="false">Обе фары</button><button data-key="lamp" aria-pressed="false">Крупный план</button><button data-key="opaque" aria-pressed="false">В сборе</button></div>
+<a class="zoom" href="../../../assets/stories/closed.webp" aria-label="Увеличить · Крышки"><img loading="lazy" src="../../../assets/stories/closed.webp" width="1240" height="621" alt="Крышки"></a><figcaption>Оцените, как крышка лежит в капоте, куда смотрят линзы и сколько места осталось между корпусом и стенками ниши.</figcaption></figure>
+<p>У подъёмной фары есть коварная особенность. Она может прекрасно помещаться в нише, стоять как надо в поднятом положении и даже на половине хода ничего не задевать. А где-то в промежутке стекло проходит сквозь металл. После правки Астра проверила у нас 101 положение фары. Это проверка зазоров. Как фара освещает дорогу, мы таким способом не узнаем.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="salon" aria-pressed="true">Салон</button><button data-key="assembled" aria-pressed="false">Выхлоп</button><button data-key="foot" aria-pressed="false">Днище</button></div>
+<a class="zoom" href="../../../assets/stories/salon.webp" aria-label="Увеличить · Салон"><img loading="lazy" src="../../../assets/stories/salon.webp" width="1584" height="895" alt="Салон"></a><figcaption>Три разных задания для Астры. Что видно водителю? Как выходят трубы под бампером? Куда они идут под днищем? Вы решаете, как далеко зайти в каждом из них.</figcaption></figure>
+<p><a class="go" href="../../../garage/bmw-e31/?lang=ru">Рассмотреть BMW 850i в Garage ↗</a></p></section>
+<section id="finish"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>09 &nbsp; / &nbsp; Готовая модель</div>
+<h2>Оставьте последнее слово за собой</h2>
+<p>На фотографиях нашего Caterham были короткие передние крылья. Мне хотелось длинные, как в каталоге, и с жёлтой полосой, как на фотографии. Где тут правильный ответ для Астры?</p>
+<figure><div class="pair"><img loading="lazy" src="../../../assets/stories/next.webp" width="1160" height="514" alt="После правки"><img loading="lazy" src="../../../assets/stories/old.webp" width="1160" height="514" alt="Первая проба"><b>Первая проба</b><b>После правки</b><i aria-hidden="true"></i><input type="range" value="50" aria-label="Доля первого кадра · Первая проба"></div><figcaption>Посмотрите на светлую полосу вдоль свода длинного крыла. Выбор самих крыльев остался за мной. Как сделать этот блик ровнее, Астра разобралась сама. <span class="originals"><a href="../../../assets/stories/old.webp" class="zoom">Первая проба</a> · <a href="../../../assets/stories/next.webp" class="zoom">После правки</a></span></figcaption></figure>
+<p>А вот когда колесо при повороте задело корпус поворотника, обсуждать вкусы уже не пришлось. Попробуйте повернуть руль у готовой модели и заглянуть под крыло.</p>
+<figure><a class="zoom" href="../../../assets/stories/side.webp" aria-label="Увеличить · Готовый Caterham Super Seven с длинными крыльями"><img loading="lazy" src="../../../assets/stories/side.webp" width="1296" height="531" alt="Готовый Caterham Super Seven с длинными крыльями"></a><figcaption>На Caterham мы обошлись вообще без разметки пером. Больше всего моего внимания потребовал выбор машины в самом начале.</figcaption></figure>
+<p><a class="go" href="../../../garage/caterham-seven/?lang=ru">Повернуть руль Caterham в Garage ↗</a></p>
+<p>Перед тем как закончить, я прошу Астру сохранить сцену, закрыть её и открыть заново. Тут самое время выяснить, на месте ли текстуры, вращаются ли колёса и не уехала ли вместе с фарой половина капота.</p>
+<aside class="ask"><div><b>Последняя проверка</b><button class="go copy">Скопировать</button></div><p>Сохрани новую версию .blend и открой её заново. Проверь внешние файлы, материалы и подвижные детали по всему ходу. Повтори исходные ракурсы с теми же камерами и крупные планы тех мест, которые мы правили. По 3DM.Auto.27 перечисли, что проверено, где остались допущения и что нужно передать вместе со сценой.</p></aside>
+<p>Если вы с самого начала готовили модель к печати, вернитесь к разделу 3DM.Auto.26. Проверьте толщины, зазоры и соединения с учётом выбранного материала и способа печати. Даже самый убедительный рендер не скажет вам, удастся ли вставить ось на место.</p>
+<p>И наконец, поставьте машину в тот самый ракурс, из-за которого вам захотелось её смоделировать. Для меня в BMW 850i самое интересное — как у неё получается быть спорткаром и при этом совершенно не выпячивать это. По каким точкам такое проверишь?</p>
+<div class="quick"><a class="go primary" href="DPF-Auto-0.4.zip" download>Скачать DPF Auto 0.4 и README ↓</a><a href="#kit">К первому заданию ↑</a></div></section>
+</main>
+<footer><a href="../../../stories/dpf-auto/ru/">Читать ретроспективу</a> · <a href="#contents">↑ К оглавлению</a> · <a href="../../../ru/">Instantiatio Garage</a></footer>
+<dialog aria-label="Просмотр иллюстрации"><button aria-label="Закрыть">×</button><img alt=""></dialog>
+</body></html>

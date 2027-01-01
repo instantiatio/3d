@@ -12,9 +12,16 @@ Instantiatio Garage is a public collection of interactive 3D cars and stories ab
 
 Work on the W124 Body 10a gave rise to DPF Auto (3DM.Auto). We went on to use it for the BMW 850i E31 featured in FIRST LIGHT and the Caterham Super Seven.
 
-The models run in a browser with WebGL 2. English is the default. Select **RU** to use Russian. When browser storage is available, your preference follows you between the collection and all three viewers.
+The models run in a browser with WebGL 2. The root opens in English. [Open in Russian](ru/) or use the language switcher. Each article has both editions. The selected language follows you into the viewers.
 
 You may download and share the Instantiatio web models. The original Blender scenes, modelling tools and working files stay in their source projects. Third-party assets, software, fonts and trademarks remain subject to their respective terms.
+
+## Read about the modelling process
+
+- [How Astra and I modelled cars](stories/dpf-auto/) · [Русская версия](stories/dpf-auto/ru/)
+- [How to model a car in Blender with DPF Auto](stories/dpf-auto-guide/) · [Русская версия](stories/dpf-auto-guide/ru/)
+
+The guide includes an interactive curve viewer, a scale calculator and the original Russian skill with a README in the language of the article. The experimental 0.4 release has only been tested with GPT 6.3 Astra.
 
 ## Bring a project to Garage
 

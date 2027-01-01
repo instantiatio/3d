@@ -55,7 +55,7 @@ python3 tools/catalog.py
 git diff -- index.html catalog.json
 ```
 
-The generator replaces only the contents of `#cars` in the root HTML using [the card template](templates/card.html). Repeating a build with the same data should produce identical bytes. A check without `--write` flags stale cards, duplicate routes, missing pages and missing images. Test layout and WebGL separately.
+The generator updates `#stories` and `#cars` on both homepages. Story entries require an English index and a `ru/index.html`. Their `specs` hold the English and Russian category labels, in that order. [Story template](templates/story-card.html) and [model template](templates/card.html). Repeating a build with the same data should produce identical bytes. A check without `--write` flags stale cards, duplicate routes, missing pages and missing images. Test layout and WebGL separately.
 
 Review the home page title, description, social preview, About copy and README when the collection changes. Update any counts and examples that have become outdated. Link each story to its featured car.
 

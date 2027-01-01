@@ -41,13 +41,14 @@ def resource(root, rel):
     return path
 
 
-def generate(root):
+def generate(root, russian=False):
     doc = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
     require(isinstance(doc, dict) and doc.get("version") == 2, "Expected catalog version 2")
     entries = doc.get("entries")
     require(isinstance(entries, list) and entries, "Empty catalog")
     tpl = Template((root / "templates/card.html").read_text(encoding="utf-8"))
-    cards, routes = [], set()
+    cards, routes, stories = [], set(), []
+    story_tpl = Template((root / "templates/story-card.html").read_text(encoding="utf-8"))
     fields = {"slug", "kind", "title", "specs", "gallery"}
     for num, entry in enumerate(entries, 1):
         require(isinstance(entry, dict) and fields <= set(entry) <= fields | {"title_ru"},
@@ -67,19 +68,40 @@ def generate(root):
         require(isinstance(specs, list) and len(specs) == 2, f"{slug}: expected two specs")
         alternate = ' data-ru="' + label(entry['title_ru']) + '"' if 'title_ru' in entry else ''
         ru, en, icon = MODES[kind]
-        cards.append(tpl.substitute(route=route, title=label(entry["title"]), alternate=alternate,
-                                    specs="<i></i>".join(map(label, specs)), gallery=",".join(gallery),
-                                    cover=gallery[0], russian=ru, english=en, icon=icon))
+        is_story = kind == 'story'
+        page_title = label(entry["title"])
+        if russian:
+            alternate = ' data-ru="' + label(entry.get('title_ru', entry['title'])) + '" data-en="' + page_title + '"'
+            page_title = label(entry.get("title_ru", entry["title"]))
+        if is_story:
+            ru, en = label(specs[1]), label(specs[0])
+            resource(root, route + 'ru/index.html')
+            if slug == 'dpf-auto-guide':
+                icon = '<path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>'
+        target = route + ('ru/' if is_story and russian else '')
+        if not is_story:
+            target += '?lang=' + ('ru' if russian else 'en')
+        card = (story_tpl if is_story else tpl).substitute(
+            route=target, title=page_title, alternate=alternate, specs="<i></i>".join(map(label, specs)),
+            gallery=",".join(gallery), cover=gallery[0], russian=ru, english=en, icon=icon)
+        if russian:
+            card = card.replace('src="assets/', 'src="../assets/').replace('href="', 'href="../', 1)
+            card = card.replace(f'data-ru="{ru}">{en}</span>', f'data-ru="{ru}" data-en="{en}">{ru}</span>')
+        (stories if is_story else cards).append(card)
     for folder in ("garage", "stories"):
         for p in (root / folder).glob("*/index.html"):
             route = p.parent.relative_to(root).as_posix() + "/"
             require(route in routes, f"Unlisted page: {route}")
-    original = (root / "index.html").read_text(encoding="utf-8")
+    original = (root / ('ru' if russian else '') / "index.html").read_text(encoding="utf-8")
     require(original.count(START) == 1, "Expected one #cars section")
     prefix, rest = original.split(START)
     current, end, suffix = rest.partition(END)
     require(end and "<section" not in current, "Ambiguous #cars boundary")
-    return original, prefix + START + "".join(cards) + END + suffix, len(cards)
+    before, marker, tail = prefix.partition(' <section id="stories" aria-label="DPF Auto">\n')
+    ignored, stop, after = tail.partition(END)
+    require(marker and stop, "No story section")
+    prefix = before + marker + "".join(stories) + stop + after
+    return original, prefix + START + "".join(cards) + END + suffix, len(cards)+len(stories)
 
 
 def main():
@@ -87,12 +109,13 @@ def main():
     parser.add_argument("--write", action="store_true", help="Update only the homepage card markup")
     args = parser.parse_args()
     try:
-        old, new, count = generate(ROOT)
-        if new != old:
-            require(args.write, "Stale index.html. Run python3 tools/catalog.py --write")
-            (ROOT / "index.html").write_text(new, encoding="utf-8")
-            print("Updated index.html")
-        print(f"Verified {count} cards, page paths and gallery files.")
+        for ru in (False, True):
+            old, new, count = generate(ROOT, ru)
+            page = ROOT / ('ru' if ru else '') / "index.html"
+            if new != old:
+                require(args.write, f"Stale {page.name}. Run python3 tools/catalog.py --write")
+                page.write_text(new, encoding="utf-8")
+            print(f"Verified {count} cards in {page.relative_to(ROOT)}.")
     except (OSError, ValueError, KeyError) as exc:
         parser.error(str(exc))
 

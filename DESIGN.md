@@ -30,9 +30,9 @@ Use a short name and two concise, language-neutral details that remain legible i
 ## Language and navigation
 
 - English is the primary language for the site, page metadata, catalogue titles, templates and project documentation. Write initial content in English and set `<html lang="en">`. Provide Russian as a selectable translation.
-- Read `instantiatio.garage.lang` from local storage. Only an explicit `ru` selects Russian. Use English for `en`, missing or unsupported values, and when storage is unavailable. Do not overwrite an existing choice on page load. Let visitors change language even when persistence is unavailable.
+- The root and each story open in English. Append `ru/` to open the Russian edition directly. A language switch changes the URL. Preserve the section when switching stories. Model links carry the selected language explicitly, and direct viewer visits honour the saved preference when available.
 - Translate accessible names, tooltips, help, loading states, controls and errors. Update the document language when the visitor switches. Retain the active view and model settings during a language change. Long articles may have linked editions.
-- Use relative links. From a model or story page, the home link is `../../` and the favicon is `../../assets/favicon-instantiatio-white.svg`. Refresh the filename or version parameter when changing cached scripts or styles.
+- Use relative links. From a model or English story page, the home link is `../../`. A Russian story returns to `../../../ru/`. On a model page the home link follows the active language and the favicon is `../../assets/favicon-instantiatio-white.svg`. Refresh the filename or version parameter when changing cached scripts or styles.
 
 ## Models and stories
 
