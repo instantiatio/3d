@@ -4,8 +4,8 @@
     {
       "kind": "story",
       "slug": "dpf-auto",
-      "title": "How Astra and I modelled cars",
-      "title_ru": "Как мы с Астрой моделировали автомобили",
+      "title": "How I modelled cars with Astra",
+      "title_ru": "Как я моделировал автомобили с Астрой",
       "specs": [
         "Retrospective",
         "Ретроспектива"
@@ -20,7 +20,7 @@
       "kind": "story",
       "slug": "dpf-auto-guide",
       "title": "Modelling a car in Blender with DPF Auto",
-      "title_ru": "Моделируем автомобиль в Blender с DPF Auto",
+      "title_ru": "Как смоделировать автомобиль в Blender с DPF Auto",
       "specs": [
         "Guide",
         "Руководство"

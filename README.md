@@ -18,7 +18,7 @@ You may download and share the Instantiatio web models. The original Blender sce
 
 ## Read about the modelling process
 
-- [How Astra and I modelled cars](stories/dpf-auto/) · [Русская версия](stories/dpf-auto/ru/)
+- [How I modelled cars with Astra](stories/dpf-auto/) · [Русская версия](stories/dpf-auto/ru/)
 - [How to model a car in Blender with DPF Auto](stories/dpf-auto-guide/) · [Русская версия](stories/dpf-auto-guide/ru/)
 
 The guide includes an interactive curve viewer, examples for chat and `AGENTS.md`, and the English DPF Auto 0.5 skill with a README in the language of the article. Earlier modelling trials used GPT 6.3 Astra. Tests of this experimental edition cover individual tasks. A complete build with 0.5 remains to be tested.
