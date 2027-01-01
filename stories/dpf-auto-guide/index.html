@@ -7,10 +7,10 @@
 <script>
 try{if(localStorage.getItem('instantiatio.dpf-auto.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}
 </script>
-<title>How to model a car in Blender with DPF Auto · Instantiatio Garage</title>
-<meta name="description" content="Here’s how I modelled a BMW 850i in Blender with Astra in Codex, from choosing the right reference photos to getting the shape of the bonnet just right.">
-<meta property="og:title" content="How to model a car in Blender with DPF Auto">
-<meta property="og:description" content="Here’s how I modelled a BMW 850i in Blender with Astra in Codex, from choosing the right reference photos to getting the shape of the bonnet just right.">
+<title>A guide to modelling with DPF Auto · Instantiatio Garage</title>
+<meta name="description" content="Two techniques have helped me more than anything else when modelling cars in Blender. I use a framework of Bézier curves to define the shape of the body and ask ImageGen to sketch the mesh.">
+<meta property="og:title" content="A guide to modelling with DPF Auto">
+<meta property="og:description" content="Two techniques have helped me more than anything else when modelling cars in Blender. I use a framework of Bézier curves to define the shape of the body and ask ImageGen to sketch the mesh.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://instantiatio.github.io/3d/assets/story-skeleton.jpg">
 <link rel="canonical" href="https://instantiatio.github.io/3d/stories/dpf-auto-guide/">
@@ -28,24 +28,27 @@ try{if(localStorage.getItem('instantiatio.dpf-auto.theme')==='dark')document.doc
 <header><div><a class="brand" href="../../"><img src="../../assets/instantiatio-white.svg" width="35" height="35" alt="Instantiatio"><span aria-hidden="true">Instantiatio</span></a><a href="#contents">Contents</a><a href="../../#garage">Garage ↗</a><nav class="story-locale" aria-label="Language"><a lang="en" hreflang="en" href="./" aria-current="page">EN</a><span>/</span><a lang="ru" hreflang="ru" href="ru/">RU</a></nav><button type="button" id="theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path class="moon" d="M20.7 14a9 9 0 0 1-10.8-10.8A9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span>Dark mode</span></button></div><div id="progress"></div></header>
 <main>
 <div class="intro"><small>Practical guide &nbsp; / &nbsp; Blender + AI</small>
-<h1>How to model a car in Blender <span>with DPF Auto</span></h1><p>Here’s how I modelled a BMW 850i in Blender with Astra in Codex, from choosing the right reference photos to getting the shape of the bonnet just right.</p><div class="quick"><a class="go primary" href="DPF-Auto-0.5.zip" download>Download DPF Auto 0.5 and README ↓</a><a href="#kit">Getting started</a></div></div>
+<h1>A guide to modelling <span>with DPF Auto</span></h1><p>Two techniques have helped me more than anything else when modelling cars in Blender. I use a framework of Bézier curves to define the shape of the body and ask ImageGen to sketch the mesh.</p><div class="quick"><a class="go primary" href="DPF-Auto-0.5.zip" download>Download DPF Auto 0.5 and README ↓</a><a href="#kit">Getting started</a></div></div>
 <nav id="contents" aria-label="Contents"><div class="kicker">Contents</div>
-<div class="grid"><a href="#purpose"><img src="../../assets/stories/t-wire.webp" width="560" height="280" alt=""><span><em>01</em>What DPF does</span></a>
+<div class="grid"><a href="#purpose"><img src="../../assets/stories/t-wire.webp" width="560" height="280" alt=""><span><em>01</em>Two key techniques</span></a>
 <a href="#kit"><img src="../../assets/stories/t-classic.webp" width="560" height="280" alt=""><span><em>02</em>Using DPF in Codex</span></a>
 <a href="#sources"><img src="../../assets/stories/t-realback.webp" width="560" height="280" alt=""><span><em>03</em>Drawings and photos</span></a>
 <a href="#frame"><img src="../../assets/stories/t-skeleton.webp" width="560" height="280" alt=""><span><em>04</em>Body curves</span></a>
 <a href="#details"><img src="../../assets/stories/t-lamp.webp" width="560" height="280" alt=""><span><em>05</em>Shape and detail</span></a>
 <a href="#finish"><img src="../../assets/stories/t-cat.webp" width="560" height="280" alt=""><span><em>06</em>The finished model</span></a></div></nav>
-<section id="purpose"><div class="kicker"><a href="#contents" aria-label="Back to contents">↑</a>01 &nbsp; / &nbsp; What DPF does</div>
-<h2>What I leave to Astra</h2>
-<p>The curve framework took most of my attention when I was modelling the BMW 850i. When I got to the pop-up headlights, I just told Astra I wanted to see them up close. It worked out how they went together on its own. The result surprised me.</p>
-<figure class="gallery"><div class="controls stages" role="group" aria-label="Image"><button data-key="closed" aria-pressed="true">Covers</button><button data-key="lit" aria-pressed="false">Both headlights</button><button data-key="lamp" aria-pressed="false">Close-up</button><button data-key="opaque" aria-pressed="false">Assembled</button></div>
-<a class="zoom" href="../../assets/stories/closed.webp" aria-label="Enlarge · Covers"><img loading="lazy" src="../../assets/stories/closed.webp" width="1240" height="621" alt="Covers"></a><figcaption>Look under the headlight cover. If I’d only wanted to show the BMW from a distance, I’d probably have skipped much of this detail.</figcaption></figure>
+<section id="purpose"><div class="kicker"><a href="#contents" aria-label="Back to contents">↑</a>01 &nbsp; / &nbsp; Two key techniques</div>
+<h2>How the mesh follows the shape of the body</h2>
+<p><strong>Geometry.</strong> I start by defining the body shape with Bézier curves. On the BMW 850i, I paid particular attention to where the ridge ran along the bonnet and how it came down to the headlight. Those curves guide Astra as she positions the vertices in 3D.</p>
+<p><strong>Topology.</strong> Then I show ImageGen the curves and photos of the car. I ask it to draw the mesh directly over the body. The sketch suggests how to connect the vertices and which way the rows of edges could run.</p>
+<p>Astra uses the sketch to plan the edge flow and the curves to build the mesh in Blender.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Image"><button data-key="skeleton" aria-pressed="true">Bézier curves</button><button data-key="sketch" aria-pressed="false">ImageGen sketch</button><button data-key="wire" aria-pressed="false">Mesh in Blender</button><button data-key="zebra" aria-pressed="false">Reflections</button></div>
+<a class="zoom" href="../../assets/stories/skeleton.webp" aria-label="Enlarge · Bézier curves"><img loading="lazy" src="../../assets/stories/skeleton.webp" width="1750" height="879" alt="Bézier curves"></a><figcaption>Follow the line on the bonnet of the BMW 850i from the windscreen to the headlight. Compare the sketch with the mesh in Blender. In the last image, the way the stripes bend tells you how smooth the surface is.</figcaption></figure>
 <p><strong>DPF Auto</strong> is a skill for an AI agent. It’s designed for Codex running Astra 6.3 or later, with access to Blender.</p>
 <p>DPF stands for Domain Principle Framework. It builds on Anatoly Levenchuk’s First Principles Framework (FPF). I brought together 30 methods in DPF Auto. Each describes when to use it, how it works and how to check the result.</p>
 <p>For instance, to give the door and the wing the same curvature, Astra can build a continuous surface and then split it into panels. If the reflection breaks at the seam, DPF suggests how to find the cause.</p>
-<figure class="gallery"><div class="controls stages" role="group" aria-label="Image"><button data-key="plush" aria-pressed="true">Guide surface</button><button data-key="sketch" aria-pressed="false">Edge plan</button><button data-key="wire" aria-pressed="false">Mesh in Blender</button><button data-key="zebra" aria-pressed="false">Reflections</button></div>
-<a class="zoom" href="../../assets/stories/plush.webp" aria-label="Enlarge · Guide surface"><img loading="lazy" src="../../assets/stories/plush.webp" width="1920" height="1673" alt="Guide surface"></a><figcaption>The Mercedes W124 shows how Astra goes from the overall shape to a mesh. In the last image, the way the stripes bend tells you how smooth the surface is.</figcaption></figure></section>
+<p>The curve framework took most of my attention when I was modelling the BMW 850i. When I got to the pop-up headlights, I just told Astra I wanted to see them up close. It worked out how they went together on its own. The result surprised me.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Image"><button data-key="closed" aria-pressed="true">Covers</button><button data-key="lit" aria-pressed="false">Both headlights</button><button data-key="lamp" aria-pressed="false">Close-up</button><button data-key="opaque" aria-pressed="false">Assembled</button></div>
+<a class="zoom" href="../../assets/stories/closed.webp" aria-label="Enlarge · Covers"><img loading="lazy" src="../../assets/stories/closed.webp" width="1240" height="621" alt="Covers"></a><figcaption>Look under the headlight cover. If I’d only wanted to show the BMW from a distance, I’d probably have skipped much of this detail.</figcaption></figure></section>
 <section id="kit"><div class="kicker"><a href="#contents" aria-label="Back to contents">↑</a>02 &nbsp; / &nbsp; Using DPF in Codex</div>
 <h2>How to tell Astra to use DPF Auto</h2>
 <p>Unzip the download in your project root. The skill itself is <strong>3DM.Auto-0.5-EN.md</strong>. Put your photographs and drawings in the project too. Make sure Codex has access to the files and to Blender.</p>

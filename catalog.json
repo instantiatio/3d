@@ -19,8 +19,8 @@
     {
       "kind": "story",
       "slug": "dpf-auto-guide",
-      "title": "Modelling a car in Blender with DPF Auto",
-      "title_ru": "Как смоделировать автомобиль в Blender с DPF Auto",
+      "title": "A guide to modelling with DPF Auto",
+      "title_ru": "Руководство по моделированию с DPF Auto",
       "specs": [
         "Guide",
         "Руководство"

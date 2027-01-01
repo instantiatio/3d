@@ -7,10 +7,10 @@
 <script>
 try{if(localStorage.getItem('instantiatio.dpf-auto.theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}
 </script>
-<title>Как смоделировать автомобиль в Blender с помощью DPF Auto · Instantiatio Garage</title>
-<meta name="description" content="На примере BMW 850i покажу, как я с Астрой моделирую автомобиль в Blender с помощью Codex. От выбора фотографий до той самой линии на капоте, которую мне хотелось довести до ума.">
-<meta property="og:title" content="Как смоделировать автомобиль в Blender с помощью DPF Auto">
-<meta property="og:description" content="На примере BMW 850i покажу, как я с Астрой моделирую автомобиль в Blender с помощью Codex. От выбора фотографий до той самой линии на капоте, которую мне хотелось довести до ума.">
+<title>Руководство по моделированию с DPF Auto · Instantiatio Garage</title>
+<meta name="description" content="В моделировании автомобилей в Blender мне больше всего помогли два приёма. Я задаю форму кузова каркасом из кривых Безье и прошу ImageGen нарисовать эскиз полигональной сетки.">
+<meta property="og:title" content="Руководство по моделированию с DPF Auto">
+<meta property="og:description" content="В моделировании автомобилей в Blender мне больше всего помогли два приёма. Я задаю форму кузова каркасом из кривых Безье и прошу ImageGen нарисовать эскиз полигональной сетки.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://instantiatio.github.io/3d/assets/story-skeleton.jpg">
 <link rel="canonical" href="https://instantiatio.github.io/3d/stories/dpf-auto-guide/ru/">
@@ -28,24 +28,27 @@ try{if(localStorage.getItem('instantiatio.dpf-auto.theme')==='dark')document.doc
 <header><div><a class="brand" href="../../../ru/"><img src="../../../assets/instantiatio-white.svg" width="35" height="35" alt="Instantiatio"><span aria-hidden="true">Instantiatio</span></a><a href="#contents">Оглавление</a><a href="../../../ru/#garage">Garage ↗</a><nav class="story-locale" aria-label="Язык"><a lang="en" hreflang="en" href="../">EN</a><span>/</span><a lang="ru" hreflang="ru" href="./" aria-current="page">RU</a></nav><button type="button" id="theme"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path class="moon" d="M20.7 14a9 9 0 0 1-10.8-10.8A9 9 0 1 0 20.7 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></svg><span>Тёмная тема</span></button></div><div id="progress"></div></header>
 <main>
 <div class="intro"><small>Практическое руководство &nbsp; / &nbsp; Blender + ИИ</small>
-<h1>Как смоделировать автомобиль в Blender <span>с помощью DPF Auto</span></h1><p>На примере BMW 850i покажу, как я с Астрой моделирую автомобиль в Blender с помощью Codex. От выбора фотографий до той самой линии на капоте, которую мне хотелось довести до ума.</p><div class="quick"><a class="go primary" href="DPF-Auto-0.5.zip" download>Скачать DPF Auto 0.5 и README ↓</a><a href="#kit">Как начать</a></div></div>
+<h1>Руководство по моделированию <span>с DPF Auto</span></h1><p>В моделировании автомобилей в Blender мне больше всего помогли два приёма. Я задаю форму кузова каркасом из кривых Безье и прошу ImageGen нарисовать эскиз полигональной сетки.</p><div class="quick"><a class="go primary" href="DPF-Auto-0.5.zip" download>Скачать DPF Auto 0.5 и README ↓</a><a href="#kit">Как начать</a></div></div>
 <nav id="contents" aria-label="Оглавление"><div class="kicker">Оглавление</div>
-<div class="grid"><a href="#purpose"><img src="../../../assets/stories/t-wire.webp" width="560" height="280" alt=""><span><em>01</em>Что делает DPF</span></a>
+<div class="grid"><a href="#purpose"><img src="../../../assets/stories/t-wire.webp" width="560" height="280" alt=""><span><em>01</em>Два главных приёма</span></a>
 <a href="#kit"><img src="../../../assets/stories/t-classic.webp" width="560" height="280" alt=""><span><em>02</em>Как подключить DPF</span></a>
 <a href="#sources"><img src="../../../assets/stories/t-realback.webp" width="560" height="280" alt=""><span><em>03</em>Проекции и фото</span></a>
 <a href="#frame"><img src="../../../assets/stories/t-skeleton.webp" width="560" height="280" alt=""><span><em>04</em>Каркас кузова</span></a>
 <a href="#details"><img src="../../../assets/stories/t-lamp.webp" width="560" height="280" alt=""><span><em>05</em>Форма и детали</span></a>
 <a href="#finish"><img src="../../../assets/stories/t-cat.webp" width="560" height="280" alt=""><span><em>06</em>Готовая модель</span></a></div></nav>
-<section id="purpose"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>01 &nbsp; / &nbsp; Что делает DPF</div>
-<h2>Кто за что отвечает</h2>
-<p>Больше всего внимания при работе над BMW 850i у меня ушло на каркас. А когда я дошёл до подъёмных фар, мне было достаточно сказать Астре, что хочу рассмотреть их вблизи. Как устроены фары, она разбиралась сама. И, честно говоря, удивила меня.</p>
-<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="closed" aria-pressed="true">Крышки</button><button data-key="lit" aria-pressed="false">Обе фары</button><button data-key="lamp" aria-pressed="false">Крупный план</button><button data-key="opaque" aria-pressed="false">В сборе</button></div>
-<a class="zoom" href="../../../assets/stories/closed.webp" aria-label="Увеличить · Крышки"><img loading="lazy" src="../../../assets/stories/closed.webp" width="1240" height="621" alt="Крышки"></a><figcaption>Загляните под крышку фары. Если бы я собирался показывать BMW только издали, я вряд ли стал бы так подробно моделировать этот узел.</figcaption></figure>
+<section id="purpose"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>01 &nbsp; / &nbsp; Два главных приёма</div>
+<h2>Как связать форму кузова и сетку</h2>
+<p><strong>Геометрия.</strong> Сначала я задаю форму кузова кривыми Безье. На BMW 850i мне было важно, где проходит гребень на капоте и как он спускается к фаре. По этим линиям Астра понимает, где в пространстве должны лежать вершины сетки.</p>
+<p><strong>Топология.</strong> Затем я показываю ImageGen каркас и фотографии машины. Прошу нарисовать будущую сетку прямо поверх кузова. На эскизе видно, как можно соединить вершины и куда повести ряды рёбер.</p>
+<p>По эскизу Астра выбирает ход рёбер, а саму сетку строит в Blender по каркасу.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="skeleton" aria-pressed="true">Каркас Безье</button><button data-key="sketch" aria-pressed="false">Эскиз ImageGen</button><button data-key="wire" aria-pressed="false">Сетка в Blender</button><button data-key="zebra" aria-pressed="false">Отражения</button></div>
+<a class="zoom" href="../../../assets/stories/skeleton.webp" aria-label="Увеличить · Каркас Безье"><img loading="lazy" src="../../../assets/stories/skeleton.webp" width="1750" height="879" alt="Каркас Безье"></a><figcaption>Проследите за линией на капоте BMW 850i от стекла до фары. Сравните эскиз с сеткой в Blender. На последнем кадре по изгибам полос можно судить о плавности поверхности.</figcaption></figure>
 <p><strong>DPF Auto</strong> — скилл для ИИ в агентной среде. Он рассчитан на работу в Codex с моделью Astra 6.3 или выше и доступом к Blender.</p>
 <p>DPF расшифровывается как Domain Principle Framework. В основе — FPF (First Principles Framework) Анатолия Левенчука. В DPF Auto я собрал 30 методов. Для каждого описал, когда он пригодится, как им пользоваться и как проверить результат.</p>
 <p>Например, чтобы у двери и крыла совпадал изгиб, Астра может сначала построить общую поверхность кузова, а потом разделить её на панели. Если после этого на стыке сломается блик, в DPF есть способ найти причину.</p>
-<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="plush" aria-pressed="true">Общая поверхность</button><button data-key="sketch" aria-pressed="false">План рёбер</button><button data-key="wire" aria-pressed="false">Сетка в Blender</button><button data-key="zebra" aria-pressed="false">Отражения</button></div>
-<a class="zoom" href="../../../assets/stories/plush.webp" aria-label="Увеличить · Общая поверхность"><img loading="lazy" src="../../../assets/stories/plush.webp" width="1920" height="1673" alt="Общая поверхность"></a><figcaption>На примере Mercedes W124 видно, как Астра переходит от общей формы к сетке. На последнем кадре по изгибам полос можно судить о плавности поверхности.</figcaption></figure></section>
+<p>Больше всего внимания при работе над BMW 850i у меня ушло на каркас. А когда я дошёл до подъёмных фар, мне было достаточно сказать Астре, что хочу рассмотреть их вблизи. Как устроены фары, она разбиралась сама. И, честно говоря, удивила меня.</p>
+<figure class="gallery"><div class="controls stages" role="group" aria-label="Изображение"><button data-key="closed" aria-pressed="true">Крышки</button><button data-key="lit" aria-pressed="false">Обе фары</button><button data-key="lamp" aria-pressed="false">Крупный план</button><button data-key="opaque" aria-pressed="false">В сборе</button></div>
+<a class="zoom" href="../../../assets/stories/closed.webp" aria-label="Увеличить · Крышки"><img loading="lazy" src="../../../assets/stories/closed.webp" width="1240" height="621" alt="Крышки"></a><figcaption>Загляните под крышку фары. Если бы я собирался показывать BMW только издали, я вряд ли стал бы так подробно моделировать этот узел.</figcaption></figure></section>
 <section id="kit"><div class="kicker"><a href="#contents" aria-label="К оглавлению">↑</a>02 &nbsp; / &nbsp; Как подключить DPF</div>
 <h2>Как поручить Астре работу в Codex</h2>
 <p>Распакуйте архив в корень проекта. Скилл написан по-английски и хранится в файле <strong>3DM.Auto-0.5-EN.md</strong>. Положите рядом фотографии и чертежи. Убедитесь, что у Codex есть доступ к этим файлам и к Blender.</p>
