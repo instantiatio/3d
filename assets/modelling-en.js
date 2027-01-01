@@ -12,15 +12,6 @@ for(let button of all('.copy'))button.onclick=async()=>{
  button.textContent=success?'Copied ✓':'Text selected'
  setTimeout(()=>button.textContent='Copy',2400)
 }
-const form=$('.calc'),out=form.querySelector('output')
-function calculate(){
- const [base,n,pix,w]=Array.from(form.querySelectorAll('input')).map(i=>Number(i.value.trim().replace(',','.').replace(/\s/g,'')))
- if(![base,n,pix,w].every(x=>x>0&&Number.isFinite(x))||pix>=w){out.textContent='Use positive numbers. The sheet must be wider than the wheelbase on the drawing.';return}
- const f=(x,d=2)=>x.toLocaleString('en-GB',{minimumFractionDigits:d,maximumFractionDigits:d})
- let res=base/n/pix
- out.innerHTML=`<b>Image width ${f(w*res)} mm</b>Model wheelbase ${f(base/n)} mm · ${f(res,6)} mm/pixel`
-}
-form.oninput=calculate;form.onreset=()=>requestAnimationFrame(calculate);form.onsubmit=e=>e.preventDefault();calculate()
 const curves=window.bimmerCurves
 let canvas=$('canvas'),c=canvas.getContext('2d'),focus='all',yaw=34,pitch=17
 let angles={angle:[34,17],side:[0,0],top:[0,90],front:[90,0],back:[-90,0]}
